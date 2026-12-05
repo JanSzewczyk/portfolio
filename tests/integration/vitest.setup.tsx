@@ -1,6 +1,4 @@
-import { beforeAll, vi } from "vitest";
-
-import preview from "../../.storybook/preview";
+import { vi } from "vitest";
 
 // `next-themes` renders an inline anti-FOUC `<script>` from its provider. In Storybook's
 // client-only test render (createRoot), React 19 logs a benign "Encountered a script tag while
@@ -44,5 +42,3 @@ const mockUrlBuilder = {
 vi.mock("~/lib/sanity/image", () => ({
   urlFor: vi.fn(() => mockUrlBuilder)
 }));
-
-beforeAll(preview.composed.beforeAll);

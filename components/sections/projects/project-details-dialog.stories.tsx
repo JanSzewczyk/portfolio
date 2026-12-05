@@ -131,9 +131,9 @@ OpensFromTrigger.test(
     await screen.findByRole("dialog", {}, { timeout: 2000 });
 
     await waitFor(
-      () => {
+      async () => {
         const boldEl = screen.getByText("bold");
-        expect(boldEl.nodeName.toLowerCase()).toBe("strong");
+        await expect(boldEl.nodeName.toLowerCase()).toBe("strong");
       },
       { timeout: 2000 }
     );
@@ -186,9 +186,9 @@ Highlights.test(
     await screen.findByRole("dialog", {}, { timeout: 2000 });
 
     await waitFor(
-      () => {
+      async () => {
         const boldEl = screen.getByText("Editable");
-        expect(boldEl.nodeName.toLowerCase()).toBe("strong");
+        await expect(boldEl.nodeName.toLowerCase()).toBe("strong");
       },
       { timeout: 2000 }
     );
@@ -271,9 +271,9 @@ AllLinks.test("Live, GitHub, and NPM links are all rendered with correct hrefs",
       const links = screen.getAllByRole("link");
       const hrefs = links.map((l) => l.getAttribute("href"));
 
-      expect(hrefs).toContain(LIVE_URL);
-      expect(hrefs).toContain(GITHUB_URL);
-      expect(hrefs).toContain(NPM_URL);
+      await expect(hrefs).toContain(LIVE_URL);
+      await expect(hrefs).toContain(GITHUB_URL);
+      await expect(hrefs).toContain(NPM_URL);
     },
     { timeout: 2000 }
   );
@@ -305,9 +305,9 @@ NoLinks.test("No link elements are rendered in the dialog when all links are nul
   await screen.findByRole("dialog", {}, { timeout: 2000 });
 
   await waitFor(
-    () => {
+    async () => {
       const links = screen.queryAllByRole("link");
-      expect(links).toHaveLength(0);
+      await expect(links).toHaveLength(0);
     },
     { timeout: 2000 }
   );
@@ -361,14 +361,14 @@ CarouselMultipleImages.test(
     await screen.findByRole("dialog", {}, { timeout: 2000 });
 
     await waitFor(
-      () => {
+      async () => {
         // A position counter like "1 / 3" or dot indicators must be present.
         // Query by text pattern covering "1 / 3", "1/3", or similar counter formats.
         const counter = screen.queryByText(/1\s*\/\s*3/);
         const dots = screen.queryAllByRole("button", { name: /go to (image|slide)/i });
         // Either a text counter or dot indicators must exist.
         const hasIndicator = counter !== null || dots.length > 0;
-        expect(hasIndicator).toBe(true);
+        await expect(hasIndicator).toBe(true);
       },
       { timeout: 2000 }
     );
@@ -421,11 +421,11 @@ CarouselSingleImage.test(
     await screen.findByRole("dialog", {}, { timeout: 2000 });
 
     await waitFor(
-      () => {
+      async () => {
         const prevBtn = screen.queryByRole("button", { name: /previous/i });
         const nextBtn = screen.queryByRole("button", { name: /next/i });
-        expect(prevBtn).not.toBeInTheDocument();
-        expect(nextBtn).not.toBeInTheDocument();
+        await expect(prevBtn).not.toBeInTheDocument();
+        await expect(nextBtn).not.toBeInTheDocument();
       },
       { timeout: 2000 }
     );
@@ -478,9 +478,9 @@ CloseAndFocusReturn.test(
     await userEvent.click(closeBtn);
 
     await waitFor(
-      () => {
+      async () => {
         const dialog = screen.queryByRole("dialog");
-        expect(dialog).not.toBeInTheDocument();
+        await expect(dialog).not.toBeInTheDocument();
       },
       { timeout: 2000 }
     );
@@ -498,9 +498,9 @@ CloseAndFocusReturn.test("Pressing Escape closes the dialog", async ({ canvas, u
   await userEvent.keyboard("{Escape}");
 
   await waitFor(
-    () => {
+    async () => {
       const dialog = screen.queryByRole("dialog");
-      expect(dialog).not.toBeInTheDocument();
+      await expect(dialog).not.toBeInTheDocument();
     },
     { timeout: 2000 }
   );
