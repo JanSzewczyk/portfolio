@@ -131,7 +131,7 @@ MarkdownDescription.test("Renders description as Markdown — bold and link synt
   await expect(boldEl).toBeVisible();
 
   // The element must be a <strong> tag, not a plain text node.
-  expect(boldEl.nodeName.toLowerCase()).toBe("strong");
+  await expect(boldEl.nodeName.toLowerCase()).toBe("strong");
 
   // [link](url) must render as <a> with the link text.
   const linkEl = canvas.getByRole("link", { name: /^link$/i });
@@ -309,9 +309,9 @@ WithManyTechnologies.test(
   async ({ canvasElement }) => {
     // BadgeOverflow also renders +99 in a hidden measurement div, so we query the
     // visible [data-slot="badge-overflow"] container and wait for its last child to show +N.
-    await waitFor(() => {
+    await waitFor(async () => {
       const badgeOverflow = canvasElement.querySelector('[data-slot="badge-overflow"]');
-      expect(badgeOverflow?.lastElementChild?.textContent).toMatch(/^\+\d+$/);
+      await expect(badgeOverflow?.lastElementChild?.textContent).toMatch(/^\+\d+$/);
     });
   }
 );
