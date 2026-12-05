@@ -3,6 +3,57 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.15.1](https://github.com/JanSzewczyk/portfolio/compare/v1.15.0...v1.15.1) (2026-12-05)
+
+### Bug Fixes
+
+* **deps:** override tar used by skills to 8.x ([5c4a318](https://github.com/JanSzewczyk/portfolio/commit/5c4a318eea1bccbd5e1dfa6271917aef46a23ea2))
+* **deps:** restore runtime packages to dependencies ([4b53975](https://github.com/JanSzewczyk/portfolio/commit/4b5397587393de833d6688dc885e52fc59f164e6))
+
+### Documentation
+
+* **claude-md:** refresh stack versions ([0435213](https://github.com/JanSzewczyk/portfolio/commit/0435213470aed985ddbae2a8b3f5283cfeea0e54))
+
+### Miscellaneous Chores
+
+* **deps:** bump zod to 4.6.7 ([db1b4df](https://github.com/JanSzewczyk/portfolio/commit/db1b4df29082a14577b4d022156d2e56dfe76bd9))
+* **deps:** override typeid-js uuid dependency to fix audit finding ([02c38f4](https://github.com/JanSzewczyk/portfolio/commit/02c38f4d05dd7df31cee6f64afcfca1849e63482))
+* **deps:** remove unused typeid-js override ([e919de5](https://github.com/JanSzewczyk/portfolio/commit/e919de51d5b59089d79b444549c0a0e5f3407156))
+* **deps:** resolve security audit findings ([57d5e75](https://github.com/JanSzewczyk/portfolio/commit/57d5e7568775ca3c8e0016c9c651b807408239d2))
+* **deps:** resolve security audit findings ([1933b61](https://github.com/JanSzewczyk/portfolio/commit/1933b610d34eecac60f0e573687c0e72d6dd75c1))
+* **deps:** update @hookform/resolvers to 7.0.1 ([f80e191](https://github.com/JanSzewczyk/portfolio/commit/f80e191dea4e08021e5b8012e2ae2c7aab1f5d64))
+* **deps:** update biome, knip and @types/node ([a3b0716](https://github.com/JanSzewczyk/portfolio/commit/a3b0716b6c2efafc71811915bcb857a63753b4ca))
+* **deps:** update lucide-react and resend ([3878530](https://github.com/JanSzewczyk/portfolio/commit/3878530f02fec58d83894ef54fa521ce682b9103))
+* **deps:** update next to 16.4.3 ([09cbe17](https://github.com/JanSzewczyk/portfolio/commit/09cbe1790329e2d4fe819744baac146cd32ae025))
+* **deps:** update playwright to 1.64.1 ([dc7dd18](https://github.com/JanSzewczyk/portfolio/commit/dc7dd1879edb0603f55e13f41890344d319e6c07))
+* **deps:** update react and react-dom to 19.3.1 ([c157a99](https://github.com/JanSzewczyk/portfolio/commit/c157a99ae4a57b9cc62ec8c0e72b03ac5a45c90c))
+* **deps:** update react-hook-form and @hookform/resolvers ([d66ee60](https://github.com/JanSzewczyk/portfolio/commit/d66ee604b51f560280ea009c2e25a8da47e36e73))
+* **deps:** update sanity, next-sanity and sanity plugins ([06682d8](https://github.com/JanSzewczyk/portfolio/commit/06682d8749d069dd665b4bc295e13869c328d5ee))
+* **deps:** update storybook dependencies to 10.6.2 ([f3daa05](https://github.com/JanSzewczyk/portfolio/commit/f3daa05129b9cbce6073ddda3d7347c748d6c799))
+* **deps:** update storybook dependencies to 10.6.5 ([798d6c9](https://github.com/JanSzewczyk/portfolio/commit/798d6c974865138e05c69166a50ee5409ce365e2))
+* **deps:** update vitest and coverage to 5.0.4 ([c8eb726](https://github.com/JanSzewczyk/portfolio/commit/c8eb726358124fa1df774a943f66f9ac94f0cebc))
+* **deps:** update vitest and coverage to 5.0.5 ([26d9c05](https://github.com/JanSzewczyk/portfolio/commit/26d9c05219607d20f73914fea26b81e613464c8d))
+
+### Build System
+
+* **deps:** update @testing-library/jest-dom to 8 ([fdb4d10](https://github.com/JanSzewczyk/portfolio/commit/fdb4d105cbf207098247a68fe709e37fa431bb56))
+* **deps:** update biome, knip and serve ([8387e9d](https://github.com/JanSzewczyk/portfolio/commit/8387e9de7fe1b3334b52512ae42aa756864b44ba))
+* **deps:** update next to 16.5.0 ([94f4d1d](https://github.com/JanSzewczyk/portfolio/commit/94f4d1dcf27de3f1cda5e7ee88b63773a0b72930))
+* **deps:** update playwright to 1.65.2 ([824bfae](https://github.com/JanSzewczyk/portfolio/commit/824bfae4716a1e5896f82fd59dd7a16440cecdf1))
+* **deps:** update react-hook-form and resolvers ([8d00e9f](https://github.com/JanSzewczyk/portfolio/commit/8d00e9ff4485b866cf291ce4b9deeb2baf6d9d47))
+* **deps:** update runtime libraries ([62a3a6e](https://github.com/JanSzewczyk/portfolio/commit/62a3a6ebb427270d803495c29bf63856f100d4b7))
+* **deps:** update sanity packages to 6.27.0 ([6a8223f](https://github.com/JanSzewczyk/portfolio/commit/6a8223fe585d95336b0ef2f5f50cce87eff0a799))
+* **deps:** update sanity-plugin-markdown to 10 ([dc01db8](https://github.com/JanSzewczyk/portfolio/commit/dc01db81d61517fc61f616495c6986fb529bf47a))
+* **deps:** update semantic-release to 26 ([ca5bfe8](https://github.com/JanSzewczyk/portfolio/commit/ca5bfe8684781dccc484b08696a66042c07839d4))
+* **deps:** update storybook and biome and require node 26 ([49361f8](https://github.com/JanSzewczyk/portfolio/commit/49361f8fb4629ee85a224d9e85848dcc342b8e5e))
+* **deps:** update tailwind to 4.3.5 ([691dae9](https://github.com/JanSzewczyk/portfolio/commit/691dae9ec960863235b8d04bac1642878f564de7))
+* **deps:** update type definitions for node and react ([96f8770](https://github.com/JanSzewczyk/portfolio/commit/96f8770b4121910b9faf1334cef7c347aa6566b3))
+* **deps:** upgrade to storybook 11 with server-side docgen ([ebcfa94](https://github.com/JanSzewczyk/portfolio/commit/ebcfa9417b04bf32e7bc03e0aeb52391467b90ec))
+
+### Continuous Integration
+
+* update node to v26 and harden pr-check workflow ([1f433ce](https://github.com/JanSzewczyk/portfolio/commit/1f433ce847a06f3045ea2c687ff45056fbe60eab))
+
 ## [1.15.0](https://github.com/JanSzewczyk/portfolio/compare/v1.14.3...v1.15.0) (2026-10-12)
 
 ### Features
