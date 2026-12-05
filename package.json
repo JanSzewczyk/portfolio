@@ -109,7 +109,7 @@
     "react-hook-form": "^7.92.0",
     "resend": "^6.42.0",
     "sanity": "^6.27.0",
-    "sanity-plugin-markdown": "^9.0.18",
+    "sanity-plugin-markdown": "^10.0.0",
     "schema-dts": "^2.1.0",
     "semantic-release": "^25.0.9",
     "serialize-error": "^13.1.0",
