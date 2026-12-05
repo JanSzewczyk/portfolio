@@ -111,7 +111,7 @@
     "sanity": "^6.27.0",
     "sanity-plugin-markdown": "^10.0.0",
     "schema-dts": "^2.1.0",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.1",
     "serialize-error": "^13.1.0",
     "serve": "^14.2.8",
     "storybook": "^11.0.2",
