@@ -272,20 +272,45 @@ All environment variables are validated at build time using **T3 Env**:
 - Client variables: `data/env/client.ts` (must be prefixed with `NEXT_PUBLIC_`)
 - Bypass validation locally with `SKIP_ENV_VALIDATION=true`
 
-Create a `.env.local` file with:
+Create a `.env.local` file from the template, which documents every variable:
+
+```bash
+cp .env.example .env.local
+```
+
+Required:
 
 ```env
-# Sanity CMS
-NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+# Sanity CMS (Next.js app)
+NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
 NEXT_PUBLIC_SANITY_DATASET=production
-SANITY_API_TOKEN=your_api_token
+SANITY_API_READ_TOKEN=your-viewer-token
+SANITY_REVALIDATE_SECRET=your-revalidate-secret
 
-# Resend Email
-RESEND_API_KEY=your_resend_api_key
-CONTACT_EMAIL=you@example.com
+# Sanity Studio (CLI and deployed Studio)
+SANITY_STUDIO_API_PROJECT_ID=your-project-id
+SANITY_STUDIO_API_DATASET=production
+SANITY_STUDIO_API_VERSION=2026-01-27
+SANITY_STUDIO_DEPLOYMENT_APP_ID=your-app-id
 
-# Optional
+# Resend (contact form)
+RESEND_API_KEY=re_your_api_key
+RESEND_FROM_EMAIL=noreply@yourdomain.com
+RESEND_TO_EMAIL=you@example.com
+```
+
+Optional:
+
+```env
+# Sanity API version for the app client (default: 2026-01-27)
+NEXT_PUBLIC_SANITY_API_VERSION=2026-01-27
+# fatal | error | warn | info | debug | trace (default: info)
 LOG_LEVEL=info
+# Google Search Console HTML tag token
+GOOGLE_SITE_VERIFICATION=
+# Injected by Vercel; the production URL is the base for canonical, sitemap and OG URLs
+NEXT_PUBLIC_VERCEL_URL=
+NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL=
 ```
 
 ---
