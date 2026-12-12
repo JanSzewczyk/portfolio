@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.15.2](https://github.com/JanSzewczyk/portfolio/compare/v1.15.1...v1.15.2) (2026-12-12)
+
+### Bug Fixes
+
+* **studio:** use API version as Vision default fallback ([c53cfc3](https://github.com/JanSzewczyk/portfolio/commit/c53cfc3bc3bcfcb4d7e8225905283ece567474f4))
+
+### Documentation
+
+* list the environment variables the app validates ([5041aff](https://github.com/JanSzewczyk/portfolio/commit/5041affdcff9de70eba2ea63c9103c0ef76dc916))
+
 ## [1.15.1](https://github.com/JanSzewczyk/portfolio/compare/v1.15.0...v1.15.1) (2026-12-05)
 
 ### Bug Fixes
