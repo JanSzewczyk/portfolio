@@ -16,7 +16,7 @@ export default defineConfig({
     structureTool({ structure }),
     markdownSchema(),
     visionTool({
-      defaultApiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? process.env.SANITY_STUDIO_DEPLOYMENT_APP_ID
+      defaultApiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? process.env.SANITY_STUDIO_API_VERSION
     }),
     presentationTool({
       previewUrl: {
