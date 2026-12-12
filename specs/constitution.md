@@ -8,7 +8,7 @@
 > upstream constraint). Without rationale, rules become folklore that future contributors
 > mechanically break.
 
-**Last reviewed:** 2026-06-14
+**Last reviewed:** 2026-12-12
 **Owners:** Jan Szewczyk (szum.tech@gmail.com)
 
 ---
@@ -17,13 +17,13 @@
 
 - **Runtime:** Node.js (App Router / React Server Components), package manager **npm** (committed `package-lock.json`)
 - **Framework:** Next.js 16 (App Router) + React 19 with the **React Compiler** enabled
-- **Language:** TypeScript 6, `strict` mode
-- **CMS / data source:** Sanity 5 (content lives in Sanity Studio under `app/studio/`; reads go through `lib/sanity`)
+- **Language:** TypeScript 7, `strict` mode
+- **CMS / data source:** Sanity 6 (content lives in Sanity Studio under `app/studio/`; reads go through `lib/sanity`)
 - **UI:** Tailwind CSS 4 + `@szum-tech/design-system` (semantic tokens + components)
 - **UI authoring workflow:** Claude Design (claude.ai/design) as the design source; the `/design-sync` skill (+ `DesignSync` tool) generates/syncs views and the local component library against the Claude Design project — incrementally, one component at a time, never a wholesale replace
 - **Validation:** Zod 4 · typed env via `@t3-oss/env-nextjs` (`data/env/`)
 - **Logging:** Pino 10 (structured, via the project logger in `lib/logger`)
-- **Tests:** Vitest 4 (unit + Storybook project) · Playwright (E2E) · Storybook 10
+- **Tests:** Vitest 5 (unit + Storybook project) · Playwright (E2E) · Storybook 11
 - **Lint / format:** Biome 2 (single tool for both lint and format)
 
 **Why this stack:** Next.js App Router + RSC keeps the public portfolio site fast and
