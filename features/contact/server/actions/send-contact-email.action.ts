@@ -1,12 +1,13 @@
 "use server";
 
+import { headers } from "next/headers";
 import { createElement } from "react";
-
 import { type CreateEmailResponseSuccess, Resend } from "resend";
 
 import { env } from "~/data/env/server";
 import { ContactEmail } from "~/features/contact/components/templates/contact-email";
 import { type ContactFormData, contactFormSchema } from "~/features/contact/schemas/contact.schema";
+import { checkContactRateLimit, getClientKey } from "~/features/contact/server/rate-limit";
 import { createLogger } from "~/lib/logger";
 import type { ActionResponse } from "~/lib/server-action";
 
@@ -17,6 +18,17 @@ const resend = new Resend(env.RESEND_API_KEY);
 
 export async function sendContactEmail(formData: ContactFormData): ActionResponse<CreateEmailResponseSuccess> {
   try {
+    const rateLimit = checkContactRateLimit(getClientKey(await headers()));
+
+    if (!rateLimit.allowed) {
+      logger.withMetadata({ retryAfterMs: rateLimit.retryAfterMs }).warn("Rate-limited contact form submission");
+
+      return {
+        error: "Too many messages. Please try again later.",
+        success: false
+      };
+    }
+
     // Re-validate on the server (defense in depth) — never trust the client-side type alone
     const validation = contactFormSchema.safeParse(formData);
 

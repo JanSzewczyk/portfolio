@@ -1,9 +1,14 @@
 // Use vi.hoisted to create mock that's accessible in vi.mock
-const { mockSend } = vi.hoisted(() => {
+const { mockHeaders, mockSend } = vi.hoisted(() => {
   return {
+    mockHeaders: vi.fn(),
     mockSend: vi.fn()
   };
 });
+
+vi.mock("next/headers", () => ({
+  headers: mockHeaders
+}));
 
 // Mock dependencies BEFORE importing the module under test
 vi.mock("resend", () => ({
@@ -38,13 +43,47 @@ vi.mock("~/data/env/server", () => ({
 }));
 
 import type { ContactFormData } from "~/features/contact/schemas/contact.schema";
+import { CONTACT_RATE_LIMIT } from "~/features/contact/server/rate-limit";
 import type { ActionStateFailed } from "~/lib/server-action";
 
 import { sendContactEmail } from "./send-contact-email.action";
 
 describe("sendContactEmail", () => {
+  let clientNumber = 0;
+
   beforeEach(() => {
     vi.clearAllMocks();
+
+    /** A fresh client address per test keeps the in-memory rate limit from leaking between tests. */
+    clientNumber += 1;
+    mockHeaders.mockResolvedValue(new Headers({ "x-forwarded-for": `192.0.2.${clientNumber}` }));
+  });
+
+  describe("rate limiting", () => {
+    test("rejects submissions from one client after the limit without sending email", async () => {
+      // Arrange
+      const formData: ContactFormData = {
+        email: "burst@example.com",
+        message: "One of many identical messages.",
+        name: "Burst Sender"
+      };
+
+      mockSend.mockResolvedValue({ data: { id: "email-burst" }, error: null });
+
+      // Act
+      const results: Array<Awaited<ReturnType<typeof sendContactEmail>>> = [];
+      for (let attempt = 0; attempt < CONTACT_RATE_LIMIT + 1; attempt++) {
+        results.push(await sendContactEmail(formData));
+      }
+
+      // Assert
+      expect(results.slice(0, CONTACT_RATE_LIMIT).every((result) => result.success)).toBe(true);
+      expect(results.at(-1)).toEqual({
+        error: "Too many messages. Please try again later.",
+        success: false
+      });
+      expect(mockSend).toHaveBeenCalledTimes(CONTACT_RATE_LIMIT);
+    });
   });
 
   describe("successful email sending", () => {
