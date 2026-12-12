@@ -5,11 +5,11 @@
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=github&utm_campaign=portfolio)
 [![GitHub stars](https://img.shields.io/github/stars/JanSzewczyk/portfolio?style=social)](https://github.com/JanSzewczyk/portfolio/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-16.2-black?logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Sanity](https://img.shields.io/badge/Sanity-5.26-F03E2F?logo=sanity&logoColor=white)](https://www.sanity.io/)
+[![Sanity](https://img.shields.io/badge/Sanity-6.27-F03E2F?logo=sanity&logoColor=white)](https://www.sanity.io/)
 
 **Personal portfolio website for Jan Szewczyk — Frontend Engineer & Open Source Creator**
 
@@ -28,7 +28,7 @@ a contact form for inquiries — fully content-managed via Sanity CMS and shippe
 ### Portfolio Sections
 
 - **Hero** — Introduction and call-to-action
-- **About** — Professional background, personal story and location map
+- **About** — Professional background, personal story and location
 - **Experience** — Work history and professional achievements
 - **Education** — Academic background
 - **Projects** — Featured open source and professional projects
@@ -41,14 +41,13 @@ a contact form for inquiries — fully content-managed via Sanity CMS and shippe
 
 ### 🏗️ Core Technologies
 
-- **Next.js 16.2** with the App Router and React Server Components
-- **React 19.2** with **React Compiler** for automatic memoization
-- **TypeScript 6.0** with strict mode and `@total-typescript/ts-reset`
+- **Next.js 16.5** with the App Router and React Server Components
+- **React 19.3** with **React Compiler** for automatic memoization
+- **TypeScript 7.0** with strict mode and `@total-typescript/ts-reset`
 - **Tailwind CSS 4.3** with CSS-first configuration and PostCSS integration
-- **Sanity 5.26** headless CMS with embedded Studio at `/studio`
-- **Resend 6.12** for transactional email delivery
-- **React Hook Form 7.76** + **Zod 4** for type-safe form validation
-- **pigeon-maps** for a lightweight interactive location map
+- **Sanity 6.27** headless CMS with embedded Studio at `/studio`
+- **Resend 6.42** for transactional email delivery
+- **React Hook Form 7.92** + **Zod 4** for type-safe form validation
 
 ### 🎨 Design & UX
 
@@ -75,10 +74,10 @@ a contact form for inquiries — fully content-managed via Sanity CMS and shippe
 
 ### 🧪 Testing & Quality
 
-- **Vitest 4.0** unit tests with V8 coverage reporting
-- **Storybook 10.4** component tests with Playwright browser runner and `@storybook/addon-a11y`
-- **Playwright 1.60** end-to-end testing
-- **Biome 2.4** for linting and formatting (single-tool replacement for ESLint + Prettier)
+- **Vitest 5.0** unit tests with V8 coverage reporting
+- **Storybook 11.0** component tests with Playwright browser runner and `@storybook/addon-a11y`
+- **Playwright 1.65** end-to-end testing
+- **Biome 2.6** for linting and formatting (single-tool replacement for ESLint + Prettier)
 - **Testing Library** suite (React, DOM, user-event, jest-dom)
 
 ### 🤖 Automation & DevOps
@@ -121,7 +120,7 @@ a contact form for inquiries — fully content-managed via Sanity CMS and shippe
 
 ### 📋 Prerequisites
 
-- **Node.js** 20.x or higher
+- **Node.js** 26 or higher
 - **npm** package manager
 - **Git** for version control
 
