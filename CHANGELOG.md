@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.0](https://github.com/JanSzewczyk/portfolio/compare/v1.15.2...v1.16.0) (2026-12-12)
+
+### Features
+
+* **contact:** rate-limit contact form submissions per client ([2adbcab](https://github.com/JanSzewczyk/portfolio/commit/2adbcab87628c43760cc14811743ad0490596d57))
+
 ## [1.15.2](https://github.com/JanSzewczyk/portfolio/compare/v1.15.1...v1.15.2) (2026-12-12)
 
 ### Bug Fixes
