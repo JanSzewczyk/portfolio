@@ -202,10 +202,12 @@ const ProjectCard = (props: { items: Project[] }) => (
 > **Why:** the committed `package-lock.json` is the single source of truth for the dependency tree;
 > a `pnpm-lock.yaml` / `yarn.lock` would diverge from it and break deterministic CI installs.
 
-> ### DO NOT commit without going through `/sdd:review`
+> ### DO NOT commit an SDD feature without going through `/sdd:review`
 >
-> **Why:** `/sdd:review` runs the full quality gate (typecheck, lint, tests, spec-conformance)
-> before a PR; skipping it lets regressions and out-of-scope changes land unreviewed.
+> **Why:** for a feature built with the SDD flow (`specs/<feature>/`), `/sdd:review` runs the full
+> quality gate (typecheck, lint, tests, spec-conformance) before a PR; skipping it lets regressions
+> and out-of-scope changes land unreviewed. The SDD flow is optional: work outside it is not blocked
+> by this rule and runs the project's checks (typecheck, lint, tests) before the commit.
 
 > ### DO NOT fetch data in a page/layout component body or skip `loadData`
 >
