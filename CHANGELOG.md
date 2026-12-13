@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.18.1](https://github.com/JanSzewczyk/portfolio/compare/v1.18.0...v1.18.1) (2026-12-13)
+
+### Bug Fixes
+
+* **sanity:** make rewriting a project draft safe ([676bcad](https://github.com/JanSzewczyk/portfolio/commit/676bcadc4b3c9fc13828b9c1f906aedf742105da))
+
+### Documentation
+
+* **sanity:** add writing rules to the project draft skill ([e8a1b2d](https://github.com/JanSzewczyk/portfolio/commit/e8a1b2da431e5806be4c941a4379d7e25cef6948))
+* **sanity:** close the audit findings in the project draft skill ([83350b9](https://github.com/JanSzewczyk/portfolio/commit/83350b9a5e63b6b367cf341ed158f4ee3cbb26ee))
+
 ## [1.18.0](https://github.com/JanSzewczyk/portfolio/compare/v1.17.0...v1.18.0) (2026-12-13)
 
 ### Features
