@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.17.0](https://github.com/JanSzewczyk/portfolio/compare/v1.16.2...v1.17.0) (2026-12-13)
+
+### Features
+
+* **sanity:** add skill that drafts a project from a repository ([f1dbc94](https://github.com/JanSzewczyk/portfolio/commit/f1dbc948b079a56a7be3df697006223d8734d8cf))
+
+### Bug Fixes
+
+* **sanity:** validate the written documents in the project draft skill ([fb22d73](https://github.com/JanSzewczyk/portfolio/commit/fb22d739cb3c71c61cb0c35f184807242c3df56d))
+
+### Documentation
+
+* limit the sdd review rule to SDD features ([1d75e36](https://github.com/JanSzewczyk/portfolio/commit/1d75e366d55b7198fabe91aa9b6f9e878b97fcc7))
+
+### Code Refactoring
+
+* **sanity:** move project draft scripts into the skill ([10763ba](https://github.com/JanSzewczyk/portfolio/commit/10763ba1a60d0b100a6429fb783ea99117555061))
+
 ## [1.16.2](https://github.com/JanSzewczyk/portfolio/compare/v1.16.1...v1.16.2) (2026-12-13)
 
 ### Bug Fixes
