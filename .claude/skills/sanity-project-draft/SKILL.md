@@ -60,7 +60,9 @@ Images, in this order of preference:
 1. Screenshot of the live URL:
    `npx playwright screenshot --viewport-size=1280,800 --wait-for-timeout=2000 <url> $WORK/home.png`
 2. Images from the README, downloaded with `curl -L -o $WORK/<file> <url>`.
-3. The GitHub social preview: `https://opengraph.githubassets.com/1/<owner>/<name>`.
+3. The GitHub social preview: `curl -L -o $WORK/og.png https://opengraph.githubassets.com/1/<owner>/<name>`.
+
+The script takes local files only.
 
 Look at every image before using it; drop broken, blank or cookie-banner screenshots.
 
@@ -68,7 +70,8 @@ Look at every image before using it; drop broken, blank or cookie-banner screens
 
 Show the user, before anything is written:
 
-- create or update (and for an update, which fields change),
+- create or update; for an update, which fields change and every existing link the update removes
+  (`links` is replaced as a whole),
 - title, description and highlights as they will appear,
 - technologies: existing by name, new ones with icon and description,
 - links, group, images with their alt text,
@@ -101,8 +104,8 @@ Save the payload to `$WORK/payload.json`:
 Check it, then write it:
 
 ```bash
-npx sanity exec scripts/sanity/project-draft.ts -- write $WORK/payload.json --dry-run --out $WORK/draft.ndjson
-npx sanity exec scripts/sanity/project-draft.ts --with-user-token -- write $WORK/payload.json
+npx sanity exec scripts/sanity/project-draft.ts -- write $WORK/payload.json --dry-run
+npx sanity exec scripts/sanity/project-draft.ts --with-user-token -- write $WORK/payload.json --out $WORK/written.ndjson
 ```
 
 The dry run validates the payload against the dataset and prints the documents without uploading or
@@ -114,10 +117,10 @@ images and `featured` flag.
 ### 6. Validate
 
 ```bash
-npx sanity documents validate --file $WORK/draft.ndjson --level error -y
+npx sanity documents validate --file $WORK/written.ndjson --level error -y
 ```
 
-Validates the written documents against the Studio schema (needs `npx sanity login`). Report any marker;
+Validates the documents as written (real asset and document ids) against the Studio schema (needs `npx sanity login`). Report any marker;
 fix the payload and write again rather than editing around it.
 
 ### 7. Report
