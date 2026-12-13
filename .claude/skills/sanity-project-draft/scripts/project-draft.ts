@@ -21,9 +21,12 @@ import {
   buildGroupDraft,
   buildImageItem,
   buildProjectDraft,
+  buildPublishOrder,
   buildReference,
   buildTechnologyDraft,
+  findPendingGroupIds,
   findProjectByGithub,
+  findTechnologyByName,
   getDraftId,
   getPublishedId,
   type ImageItem,
@@ -129,8 +132,7 @@ async function context(input: string): Promise<void> {
         }
       : null,
     repository,
-    technologies: summarizeTechnologies(technologies),
-    writeAccess: Boolean(userToken)
+    technologies: summarizeTechnologies(technologies)
   });
 }
 
@@ -157,6 +159,13 @@ async function write(path: string, dryRun: boolean, outPath: string | undefined)
   for (const technology of payload.newTechnologies) {
     if (!ICON_NAMES.includes(technology.icon)) {
       errors.push(`Icon "${technology.icon}" of "${technology.name}" is not in components/ui/icon-registry.ts`);
+    }
+
+    const duplicate = findTechnologyByName(technologies, technology.name);
+    if (duplicate) {
+      errors.push(
+        `Technology "${technology.name}" already exists; use { "kind": "existing", "id": "${duplicate.id}" } instead`
+      );
     }
   }
 
@@ -254,6 +263,8 @@ async function write(path: string, dryRun: boolean, outPath: string | undefined)
     await transaction.commit();
   }
 
+  const groupDraftIds = [...(groupDraft ? [groupDraft._id] : []), ...findPendingGroupIds(groups, projectId)];
+
   print({
     documents,
     dryRun,
@@ -261,11 +272,7 @@ async function write(path: string, dryRun: boolean, outPath: string | undefined)
     imagesKept: baseHasImages,
     mode: existing ? "update" : "create",
     projectId,
-    publishOrder: [
-      ...technologyDrafts.map((technology) => technology._id),
-      projectDraft._id,
-      ...(groupDraft ? [groupDraft._id] : [])
-    ],
+    publishOrder: buildPublishOrder({ groupDraftIds, projectId, technologies: technologyRefs }),
     technologyIds: technologyDrafts.map((technology) => getPublishedId(technology._id))
   });
 }

@@ -174,6 +174,16 @@ export function summarizeTechnologies(technologies: Array<TechnologySummary>): A
   return entries.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** The technology to reuse for a name, or `null` when no technology has it (case and extra spaces ignored). */
+export function findTechnologyByName(technologies: Array<TechnologySummary>, name: string): TechnologyContext | null {
+  const target = normalizeTechnologyName(name);
+  const match = summarizeTechnologies(technologies).find(
+    (technology) => technology.preferred && normalizeTechnologyName(technology.name) === target
+  );
+
+  return match ?? null;
+}
+
 /**
  * A strong reference must point at a published document. For a target that exists only as a draft, Sanity
  * expects a weak reference with `_strengthenOnPublish`, which becomes strong when the referring document is published.
@@ -241,6 +251,42 @@ export function buildProjectDraft({ base, id, images, project, technologies }: P
   };
 }
 
+function listsProject(group: SanityDocument, projectId: string): boolean {
+  const projects = Array.isArray(group.projects) ? (group.projects as Array<{ _ref?: string }>) : [];
+  return projects.some((reference) => reference._ref === getPublishedId(projectId));
+}
+
+/** Ids of the group drafts that add the project while their published version does not list it yet. */
+export function findPendingGroupIds(groups: Array<SanityDocument>, projectId: string): Array<string> {
+  return groups
+    .filter((group) => {
+      if (!(isDraftId(group._id) && listsProject(group, projectId))) {
+        return false;
+      }
+      const published = groups.find((document) => document._id === getPublishedId(group._id));
+      return published ? !listsProject(published, projectId) : true;
+    })
+    .map((group) => group._id);
+}
+
+type PublishOrderInput = {
+  groupDraftIds: Array<string>;
+  projectId: string;
+  technologies: Array<Reference>;
+};
+
+/**
+ * The drafts to publish, in order: technologies without a published version (their references are weak), the
+ * project, then its group. Covers drafts written by an earlier run, not only by this one.
+ */
+export function buildPublishOrder({ groupDraftIds, projectId, technologies }: PublishOrderInput): Array<string> {
+  const technologyDraftIds = technologies
+    .filter((reference) => reference._weak)
+    .map((reference) => getDraftId(reference._ref));
+
+  return [...new Set([...technologyDraftIds, getDraftId(projectId), ...groupDraftIds])];
+}
+
 /** Returns the group's draft with the project appended, or `null` when the group already lists the project. */
 export function buildGroupDraft(
   group: SanityDocument,
@@ -251,7 +297,7 @@ export function buildGroupDraft(
   const projects = Array.isArray(group.projects) ? (group.projects as Array<{ _ref?: string }>) : [];
   const publishedProjectId = getPublishedId(projectId);
 
-  if (projects.some((reference) => reference._ref === publishedProjectId)) {
+  if (listsProject(group, publishedProjectId)) {
     return null;
   }
 

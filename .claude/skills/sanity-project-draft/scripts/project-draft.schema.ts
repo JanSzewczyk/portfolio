@@ -42,6 +42,20 @@ export const projectDraftPayloadSchema = z
       context.addIssue({ code: "custom", message: "newTechnologies keys must be unique", path: ["newTechnologies"] });
     }
 
+    const usedKeys = new Set(
+      payload.project.technologies.flatMap((choice) => (choice.kind === "new" ? [choice.key] : []))
+    );
+
+    payload.newTechnologies.forEach((technology, index) => {
+      if (!usedKeys.has(technology.key)) {
+        context.addIssue({
+          code: "custom",
+          message: `New technology "${technology.key}" is not listed in project.technologies`,
+          path: ["newTechnologies", index]
+        });
+      }
+    });
+
     payload.project.technologies.forEach((choice, index) => {
       if (choice.kind === "new" && !newKeys.has(choice.key)) {
         context.addIssue({
