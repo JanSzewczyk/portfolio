@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignore": [".storybook/mocks/next-image.tsx", "lib/sanity/types.ts", "scripts/migrations/**"],
-  "ignoreDependencies": ["pino-pretty"],
+  "ignoreDependencies": ["npm", "pino-pretty"],
   "playwright": {
     "entry": ["tests/e2e/**/*.e2e.ts"]
   },
