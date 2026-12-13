@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.2](https://github.com/JanSzewczyk/portfolio/compare/v1.16.1...v1.16.2) (2026-12-13)
+
+### Bug Fixes
+
+* **ui:** keep social link button attributes in server rendering ([105bf50](https://github.com/JanSzewczyk/portfolio/commit/105bf5003a7f5c5f91cd6940bf33730c5f09fdbd))
+
 ## [1.16.1](https://github.com/JanSzewczyk/portfolio/compare/v1.16.0...v1.16.1) (2026-12-13)
 
 ### Bug Fixes
