@@ -50,7 +50,7 @@ Report
 ```
 
 - **One item in progress at a time.** Finish it when its step ends, and start the next in the same update.
-- **While waiting for the user,** say so in the item: `Show the preview: waiting for your approval`.
+- **While waiting for the user,** say so in the item: `Write the draft: waiting for your answer`.
 - **Show the outcome when it isn't a plain success:** `Validate: markers found`. A finished item must
   not read as if the step succeeded.
 - **A step that won't run** stays on the list with the reason, rather than being deleted.
@@ -72,8 +72,12 @@ gh api repos/<owner>/<name>/contents/package.json --jq .content | base64 -d   # 
 gh api "repos/<owner>/<name>/git/trees/HEAD?recursive=1" --jq '.tree[].path'
 ```
 
-Note the facts the content may use: what it is, who it is for, notable features, stack (from manifests,
-not guesses), deployment, tests and CI. A claim without a source in the repository does not go in.
+Then read the source files behind the main features (entry point, core modules), with the same
+`contents/<path>` call, to find what is worth showing that the README leaves out.
+
+Note the facts the content may use: what it is, who it is for, the problem it solves, notable features,
+stack (from manifests, not guesses), deployment, tests and CI. A claim without a source in the
+repository or in the user's answer in step 3 does not go in.
 
 ### 2. Read the Sanity context
 
@@ -87,11 +91,25 @@ It returns the repository, the existing `project` for it (matched on `links.gith
 
 ### 3. Write the draft
 
+First ask the user, in one question, why they built the project and what they are most proud of, and
+wait. The answer often holds what the repository does not show. If they skip it, write from the
+repository alone.
+
+The reader is an engineer or a recruiter skimming the project list. The text has to make them open
+the project:
+
+- Open `description` with what the reader can do with the project or the problem it solves, never
+  with the stack or "A … application".
+- Order `highlights` strongest first: what the user is proud of, or what sets the project apart. Each
+  lead names the benefit, the detail says how it is done.
+- State the concrete thing instead of praising it: no "modern", "comprehensive", "robust",
+  "powerful" or "seamless".
+
 | Field | Rule |
 |---|---|
 | `title` | Product name from the README or repository, in title case |
-| `description` | Markdown, 2–4 sentences: what it is, for whom, how it is built. Bold at most 3 key technologies |
-| `highlights` | 3–6 short entries, each `**Lead** — detail`; concrete facts from the repository |
+| `description` | Markdown, 2–4 sentences: what it gives the reader, for whom, how it is built. Bold at most 3 key technologies |
+| `highlights` | 3–6 short entries, each `**Lead** — detail`; concrete facts from the sources |
 | `technologies` | 3–10 that define the project. Reuse an existing one whose name matches (case and spaces ignored); among duplicates take `preferred: true` |
 | new technology | Only when none matches: `name`, `icon`, one-sentence `description`. `icon` must be in `icons`; if no icon fits, say so and offer `VscTools`, or adding the icon to `components/ui/icon-registry.ts` as a separate code change |
 | `links` | `github` (always: `repository.url` from step 2), `live` from the homepage, `npm` from a published `package.json` name |
@@ -190,5 +208,5 @@ those technologies fails, because its references to them are weak until they are
 
 - Never publish, delete or discard a document.
 - Never write without the user's approval of the preview in this run.
-- Never invent features, users or numbers; the repository is the only source.
+- Never invent features, users or numbers; the repository and the user's answer are the only sources.
 - One project per run.
