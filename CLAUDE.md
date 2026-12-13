@@ -23,4 +23,3 @@ These are the operational anti-patterns Claude most often violates. The full cat
 - DO NOT create barrel files (`index.ts` re-export aggregators)
 - DO NOT call the Sanity client directly from components — go through `lib/sanity`
 - DO NOT use pnpm/yarn — this project uses **npm** (committed `package-lock.json`)
-- DO NOT commit without going through `/sdd:review`
