@@ -5,6 +5,13 @@ import { defineConfig } from "vitest/config";
 // Skip environment validation in tests
 process.env.SKIP_ENV_VALIDATION = "true";
 
+/**
+ * Stories validate client env in the browser, where the flag above does not apply, and Next.js
+ * ignores `.env.local` in test mode. Placeholders apply only when the variable is not set.
+ */
+process.env.NEXT_PUBLIC_SANITY_DATASET ||= "test";
+process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ||= "test-project";
+
 export default defineConfig({
   optimizeDeps: {
     include: ["@szum-tech/design-system/components/carousel", "@szum-tech/design-system/components/dialog"]
