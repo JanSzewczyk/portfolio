@@ -6,7 +6,7 @@ description: Drafts a portfolio project in Sanity from a GitHub repository. Take
 # Sanity project draft
 
 Turns a repository into a draft `project` document. The script
-[`scripts/sanity/project-draft.ts`](../../../scripts/sanity/project-draft.ts) does every Sanity read and
+[`scripts/project-draft.ts`](scripts/project-draft.ts) does every Sanity read and
 write; this skill gathers facts, writes the content and asks for approval. Talk to the user in their
 language; the content is written in English, like the rest of the site.
 
@@ -35,7 +35,7 @@ not guesses), deployment, tests and CI. A claim without a source in the reposito
 ### 2. Read the Sanity context
 
 ```bash
-npx sanity exec scripts/sanity/project-draft.ts -- context <repo>
+npx sanity exec .claude/skills/sanity-project-draft/scripts/project-draft.ts -- context <repo>
 ```
 
 It returns the repository, the existing `project` for it (matched on `links.github`), every technology
@@ -104,8 +104,8 @@ Save the payload to `$WORK/payload.json`:
 Check it, then write it:
 
 ```bash
-npx sanity exec scripts/sanity/project-draft.ts -- write $WORK/payload.json --dry-run
-npx sanity exec scripts/sanity/project-draft.ts --with-user-token -- write $WORK/payload.json --out $WORK/written.ndjson
+npx sanity exec .claude/skills/sanity-project-draft/scripts/project-draft.ts -- write $WORK/payload.json --dry-run
+npx sanity exec .claude/skills/sanity-project-draft/scripts/project-draft.ts --with-user-token -- write $WORK/payload.json --out $WORK/written.ndjson
 ```
 
 The dry run validates the payload against the dataset and prints the documents without uploading or
