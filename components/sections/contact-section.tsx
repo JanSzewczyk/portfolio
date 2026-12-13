@@ -1,9 +1,9 @@
-import { Button } from "@szum-tech/design-system/components/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@szum-tech/design-system/components/card";
 import { cn } from "@szum-tech/design-system/utils";
 import { Mail } from "lucide-react";
 import type { CreateEmailResponseSuccess } from "resend";
-import { type IconName, ReactIcon } from "~/components/ui/react-icon";
+import { IconLinkButton } from "~/components/ui/icon-link-button";
+import type { IconName } from "~/components/ui/react-icon";
 import { SectionHeading } from "~/components/ui/section-heading";
 import { Section } from "~/constants/sections";
 import { ContactForm } from "~/features/contact/components";
@@ -54,20 +54,15 @@ export function ContactSection({ personalInfo, contact, sendContactAction }: Con
                 </CardHeader>
                 <CardContent>
                   <div className="flex gap-4">
-                    {personalInfo.socialLinks.map((link) => {
-                      return (
-                        <Button asChild key={link._key} size="icon" variant="outline">
-                          <a
-                            aria-label={link.platform ?? ""}
-                            href={link.url ?? "#"}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          >
-                            <ReactIcon name={link.icon as IconName} />
-                          </a>
-                        </Button>
-                      );
-                    })}
+                    {personalInfo.socialLinks.map((link) => (
+                      <IconLinkButton
+                        href={link.url ?? "#"}
+                        icon={link.icon as IconName}
+                        key={link._key}
+                        label={link.platform ?? ""}
+                        variant="outline"
+                      />
+                    ))}
                   </div>
                 </CardContent>
               </Card>
