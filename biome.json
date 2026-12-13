@@ -173,7 +173,7 @@
           }
         }
       },
-      "includes": ["**/package.json"]
+      "includes": ["package.json"]
     },
     {
       "includes": [
