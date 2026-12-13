@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.18.0](https://github.com/JanSzewczyk/portfolio/compare/v1.17.0...v1.18.0) (2026-12-13)
+
+### Features
+
+* **ui:** add Obsidian and uv icons to the icon registry ([31b0d28](https://github.com/JanSzewczyk/portfolio/commit/31b0d28be78fe3498029d9e6de07d72673bdf83c))
+
 ## [1.17.0](https://github.com/JanSzewczyk/portfolio/compare/v1.16.2...v1.17.0) (2026-12-13)
 
 ### Features
