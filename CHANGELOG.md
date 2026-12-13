@@ -3,6 +3,41 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.1](https://github.com/JanSzewczyk/portfolio/compare/v1.16.0...v1.16.1) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** patch dependencies flagged by Dependabot ([0ce8571](https://github.com/JanSzewczyk/portfolio/commit/0ce85718f81efe56f7279d1d5b0396067628eeb6))
+
+### Reverts
+
+* Revert "ci(vercel): use the default install command again" ([6cd9131](https://github.com/JanSzewczyk/portfolio/commit/6cd9131c2d07a8073380f41d48fc20d46c2383da))
+
+### Documentation
+
+* update stack versions to match package.json ([5643737](https://github.com/JanSzewczyk/portfolio/commit/5643737859dfeb0e06d48f19ebcf415e3907fc86))
+
+### Miscellaneous Chores
+
+* **deps:** remove npm stub and clean up package.json ([861adcb](https://github.com/JanSzewczyk/portfolio/commit/861adcbfa2552364152bfd9b0831af14a66c5435))
+* **deps:** update biome, knip and node types ([2f67ec3](https://github.com/JanSzewczyk/portfolio/commit/2f67ec3c95ee977be3b9d299fbecc762c99f781f))
+* **deps:** update next, lucide-react, resend and react-hook-form ([60925ed](https://github.com/JanSzewczyk/portfolio/commit/60925edd1e22b71897232c3d0b3e8363bd89ecc9))
+* **deps:** update sanity to v7 ([7600bd4](https://github.com/JanSzewczyk/portfolio/commit/7600bd45be13da8ca0b30d82815bba402c73e2dc))
+* **deps:** update semantic-release and release config to v3 ([4e5186e](https://github.com/JanSzewczyk/portfolio/commit/4e5186ed1ecd71cabedebc8bf60ab36ac816173c))
+* **deps:** update storybook ([b248e51](https://github.com/JanSzewczyk/portfolio/commit/b248e5192f14c883b9a6df99e17ada7cd9604c4c))
+* **deps:** update vitest and playwright ([bad4874](https://github.com/JanSzewczyk/portfolio/commit/bad4874b147ab6afaa4512d5ba90b18b936ee389))
+* **sanity:** regenerate types for Sanity 7 ([61aac14](https://github.com/JanSzewczyk/portfolio/commit/61aac1492faf4b1466cf8c5a8cb76a5bda8f2694))
+
+### Tests
+
+* **storybook:** provide placeholder Sanity env for story tests ([399203f](https://github.com/JanSzewczyk/portfolio/commit/399203f47fa30b46ddc10f96588fe49809c7c03c))
+
+### Continuous Integration
+
+* **vercel:** drop vercel.json ([c49234a](https://github.com/JanSzewczyk/portfolio/commit/c49234a6c707d30f4fd55914195daa54ae21bd16))
+* **vercel:** install dependencies with npm ci ([8659032](https://github.com/JanSzewczyk/portfolio/commit/86590327efc48d8576652eb74403cc192a543659))
+* **vercel:** use the default install command again ([fc646df](https://github.com/JanSzewczyk/portfolio/commit/fc646df7400cc076f06a0884e2fe3920dce700f8))
+
 ## [1.16.0](https://github.com/JanSzewczyk/portfolio/compare/v1.15.2...v1.16.0) (2026-12-12)
 
 ### Features
