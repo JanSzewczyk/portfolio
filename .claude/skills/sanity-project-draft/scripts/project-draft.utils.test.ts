@@ -2,8 +2,11 @@ import { projectDraftPayloadSchema } from "./project-draft.schema";
 import {
   buildGroupDraft,
   buildProjectDraft,
+  buildPublishOrder,
   buildReference,
+  findPendingGroupIds,
   findProjectByGithub,
+  findTechnologyByName,
   normalizeGithubUrl,
   parseRepository,
   summarizeTechnologies
@@ -94,6 +97,21 @@ describe("summarizeTechnologies", () => {
   });
 });
 
+describe("findTechnologyByName", () => {
+  const technologies = [
+    { _id: "a", icon: "SiReact", name: "React", usage: 0 },
+    { _id: "b", icon: "SiReact", name: "react ", usage: 3 }
+  ];
+
+  test("returns the preferred technology, ignoring case and extra spaces", () => {
+    expect(findTechnologyByName(technologies, " REACT")?.id).toBe("b");
+  });
+
+  test("returns null for an unknown name", () => {
+    expect(findTechnologyByName(technologies, "Vue")).toBeNull();
+  });
+});
+
 describe("buildReference", () => {
   test("is strong for a published target", () => {
     expect(buildReference("drafts.t1", "technology", true, sequentialKeys())).toEqual({
@@ -177,6 +195,43 @@ describe("buildGroupDraft", () => {
   });
 });
 
+describe("findPendingGroupIds", () => {
+  const listed = [{ _key: "a", _ref: "p1" }];
+
+  test("returns a group draft that adds the project", () => {
+    const groups = [
+      { _id: "g1", _type: "projectGroup", projects: [] },
+      { _id: "drafts.g1", _type: "projectGroup", projects: listed }
+    ];
+
+    expect(findPendingGroupIds(groups, "drafts.p1")).toEqual(["drafts.g1"]);
+  });
+
+  test("ignores a draft whose published group already lists the project", () => {
+    const groups = [
+      { _id: "g1", _type: "projectGroup", projects: listed },
+      { _id: "drafts.g1", _type: "projectGroup", projects: listed }
+    ];
+
+    expect(findPendingGroupIds(groups, "p1")).toEqual([]);
+  });
+});
+
+describe("buildPublishOrder", () => {
+  test("lists draft-only technologies, the project and the group, without repeats", () => {
+    const technologies = [
+      buildReference("published", "technology", true, sequentialKeys()),
+      buildReference("draft-only", "technology", false, sequentialKeys())
+    ];
+
+    expect(buildPublishOrder({ groupDraftIds: ["drafts.g1", "drafts.g1"], projectId: "p1", technologies })).toEqual([
+      "drafts.draft-only",
+      "drafts.p1",
+      "drafts.g1"
+    ]);
+  });
+});
+
 describe("projectDraftPayloadSchema", () => {
   const payload = { groupId: null, images: [], newTechnologies: [], project };
 
@@ -188,6 +243,15 @@ describe("projectDraftPayloadSchema", () => {
     const result = projectDraftPayloadSchema.safeParse({
       ...payload,
       project: { ...project, technologies: [{ key: "missing", kind: "new" }] }
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  test("rejects a new technology that the project does not use", () => {
+    const result = projectDraftPayloadSchema.safeParse({
+      ...payload,
+      newTechnologies: [{ icon: "VscTools", key: "unused", name: "Unused" }]
     });
 
     expect(result.success).toBe(false);
