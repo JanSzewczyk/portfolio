@@ -1,6 +1,0 @@
-{
-  "name": "npm",
-  "version": "12.2.3",
-  "private": true,
-  "description": "Empty stand-in for the npm CLI: its bundled dependencies carry advisories no npm release fixes"
-}
