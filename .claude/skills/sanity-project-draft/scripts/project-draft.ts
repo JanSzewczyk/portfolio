@@ -1,9 +1,9 @@
 /**
  * Reads the Sanity context for a project draft and writes the draft. Used by the `sanity-project-draft` skill.
  *
- *   npx sanity exec scripts/sanity/project-draft.ts -- context <repo>
- *   npx sanity exec scripts/sanity/project-draft.ts -- write <payload.json> --dry-run [--out <file.ndjson>]
- *   npx sanity exec scripts/sanity/project-draft.ts --with-user-token -- write <payload.json>
+ *   npx sanity exec .claude/skills/sanity-project-draft/scripts/project-draft.ts -- context <repo>
+ *   npx sanity exec .claude/skills/sanity-project-draft/scripts/project-draft.ts -- write <payload.json> --dry-run [--out <file.ndjson>]
+ *   npx sanity exec .claude/skills/sanity-project-draft/scripts/project-draft.ts --with-user-token -- write <payload.json>
  *
  * Reads work with `SANITY_API_READ_TOKEN`; a real write needs `npx sanity login` and `--with-user-token`.
  * Everything is written as a draft; publishing stays in Studio.
@@ -14,7 +14,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import { getCliClient } from "sanity/cli";
 
-import { ICONS } from "../../components/ui/icon-registry";
+import { ICONS } from "../../../../components/ui/icon-registry";
 
 import { type ProjectDraftPayload, projectDraftPayloadSchema } from "./project-draft.schema";
 import {

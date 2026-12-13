@@ -38,6 +38,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".storybook/**/*",
+    ".claude/skills/**/*.ts",
     ".next/dev/types/**/*.ts"
   ]
 }
