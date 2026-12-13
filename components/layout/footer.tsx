@@ -1,5 +1,5 @@
-import { Button } from "@szum-tech/design-system/components/button";
-import { type IconName, ReactIcon } from "~/components/ui/react-icon";
+import { IconLinkButton } from "~/components/ui/icon-link-button";
+import type { IconName } from "~/components/ui/react-icon";
 import { env } from "~/data/env/client";
 import type { PortfolioPageQueryResult } from "~/lib/sanity/types";
 
@@ -21,22 +21,18 @@ export function Footer({ footer, personalInfo }: FooterProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            {personalInfo?.socialLinks &&
-              personalInfo.socialLinks.length > 0 &&
-              personalInfo.socialLinks.map((link) => {
-                return (
-                  <Button asChild key={link._key} size="icon" variant="ghost">
-                    <a
-                      aria-label={link.platform ?? ""}
-                      href={link.url ?? "#"}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      <ReactIcon className="size-5" name={link.icon as IconName} />
-                    </a>
-                  </Button>
-                );
-              })}
+            {personalInfo?.socialLinks && personalInfo.socialLinks.length > 0
+              ? personalInfo.socialLinks.map((link) => (
+                  <IconLinkButton
+                    href={link.url ?? "#"}
+                    icon={link.icon as IconName}
+                    iconClassName="size-5"
+                    key={link._key}
+                    label={link.platform ?? ""}
+                    variant="ghost"
+                  />
+                ))
+              : null}
           </div>
         </div>
 
