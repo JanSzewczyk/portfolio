@@ -69,7 +69,7 @@ export function ContactSection({ personalInfo, contact, sendContactAction }: Con
             ) : null}
 
             {contact?.quickChat ? (
-              <Card className="border-primary/20 bg-primary/5">
+              <Card className="ring-primary/20 bg-primary/5">
                 <CardHeader>
                   <CardTitle>{contact?.quickChat.title}</CardTitle>
                 </CardHeader>

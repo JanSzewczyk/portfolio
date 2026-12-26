@@ -75,7 +75,9 @@ export function SkillsSection({ skills, topSkills, documentId, documentType }: S
                   <div className="bg-muted mb-2 flex size-10 items-center justify-center rounded">
                     {groupIcon ? <ReactIcon className="size-6" name={groupIcon} /> : null}
                   </div>
-                  <CardTitle className="text-heading-h4">{group.label}</CardTitle>
+                  <CardTitle>
+                    <span className="text-heading-h4">{group.label}</span>
+                  </CardTitle>
 
                   {isFeatured && group.description ? (
                     <CardDescription className="">{group.description}</CardDescription>

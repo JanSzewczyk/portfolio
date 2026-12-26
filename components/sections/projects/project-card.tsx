@@ -66,7 +66,9 @@ export function ProjectCard({ project, dataSanity }: ProjectCardProps) {
               </div>
             )}
           </div>
-          <CardTitle className="text-heading-h4">{project.title}</CardTitle>
+          <CardTitle>
+            <span className="text-heading-h4">{project.title}</span>
+          </CardTitle>
           <div className="text-body-sm text-muted-foreground line-clamp-5">
             <Markdown content={project.description ?? ""} inline />
           </div>

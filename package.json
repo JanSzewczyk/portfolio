@@ -71,7 +71,7 @@
     "@sanity/image-url": "^2.2.0",
     "@sanity/ui": "^4.4.16",
     "@sanity/vision": "^7.0.0",
-    "@szum-tech/design-system": "^3.21.9",
+    "@szum-tech/design-system": "^5.26.4",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/analytics": "^2.0.1",

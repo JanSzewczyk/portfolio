@@ -129,7 +129,9 @@ export function ProjectDetailsDialog({ project, children, description, highlight
           <div className="from-background/90 via-background/10 pointer-events-none absolute inset-0 bg-linear-to-t to-transparent" />
 
           <div className="absolute right-0 bottom-0 left-0 flex items-end justify-between gap-4 p-6">
-            <DialogTitle className="text-display-md text-foreground">{project.title}</DialogTitle>
+            <DialogTitle className="text-foreground">
+              <span className="text-heading-h3">{project.title}</span>
+            </DialogTitle>
             {hasMultipleImages ? (
               <div className="flex flex-col items-end gap-2">
                 <span className="font-code text-body-sm text-muted-foreground">
