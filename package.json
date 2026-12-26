@@ -35,7 +35,8 @@
     "test:unit": "vitest run --project=unit --passWithNoTests",
     "test:unit:coverage": "vitest run --project=unit --coverage.enabled --coverage.reportsDirectory=coverage-unit",
     "test:watch": "vitest watch --passWithNoTests",
-    "type-check": "next typegen && tsc --noEmit"
+    "type-check": "next typegen && tsc --noEmit",
+    "ds:check": "szum-ds check app components features lib"
   },
   "browserslist": [
     "chrome >= 111",
