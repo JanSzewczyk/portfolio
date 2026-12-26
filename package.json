@@ -14,6 +14,7 @@
     "biome:lint:fix": "biome lint --write .",
     "build": "next build",
     "dev": "next dev",
+    "ds:check": "szum-ds check app components features lib",
     "knip": "knip",
     "knip:ci": "knip --reporter github-actions",
     "sanity:deploy": "sanity deploy",
@@ -35,8 +36,7 @@
     "test:unit": "vitest run --project=unit --passWithNoTests",
     "test:unit:coverage": "vitest run --project=unit --coverage.enabled --coverage.reportsDirectory=coverage-unit",
     "test:watch": "vitest watch --passWithNoTests",
-    "type-check": "next typegen && tsc --noEmit",
-    "ds:check": "szum-ds check app components features lib"
+    "type-check": "next typegen && tsc --noEmit"
   },
   "browserslist": [
     "chrome >= 111",
