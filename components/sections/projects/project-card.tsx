@@ -29,7 +29,7 @@ export function ProjectCard({ project, dataSanity }: ProjectCardProps) {
 
   return (
     <ProjectDetailsDialog
-      description={<Markdown className="text-body-default text-foreground" content={project.description ?? ""} />}
+      description={<Markdown className="text-body-default" content={project.description ?? ""} />}
       highlights={(project.highlights ?? []).map((highlight) => ({
         content: <Markdown content={highlight} inline />,
         id: highlight
