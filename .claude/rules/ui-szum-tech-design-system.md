@@ -59,6 +59,9 @@ Never import directly from `@radix-ui/*` — always use the DS wrapper.
 A `text-heading-*` / `text-display-*` class on `CardTitle` or `DialogTitle` loses to the component's own font size;
 put it on an element inside the title.
 
+`cn()` reads `text-body-*` / `text-heading-*` as a color and drops it when a `text-<color>` class follows. Do not pass
+both to a component that merges `className`, such as `Markdown`.
+
 ## cn() — class merging
 
 ```typescript
