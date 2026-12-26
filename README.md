@@ -53,7 +53,7 @@ a contact form for inquiries — fully content-managed via Sanity CMS and shippe
 
 - Responsive design optimized for all devices
 - Dark/Light theme with system preference detection (`next-themes`)
-- [Szum-Tech Design System](https://www.npmjs.com/package/@szum-tech/design-system) 3.21 — shadcn/ui based component library
+- [Szum-Tech Design System](https://www.npmjs.com/package/@szum-tech/design-system) 5.26 — shadcn/ui based component library
 - Smooth animations and micro-interactions
 
 ### 📝 Content Management
