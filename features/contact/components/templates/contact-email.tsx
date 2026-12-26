@@ -63,7 +63,9 @@ export function ContactEmail({ name, email, message }: ContactFormData) {
  */
 const styles = {
   body: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     backgroundColor: "#ffffff",
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#1a1a1a",
     fontFamily: "Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     lineHeight: "1.6",
@@ -78,6 +80,7 @@ const styles = {
     padding: "32px 0"
   },
   emailLink: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#2563eb",
     textDecoration: "none"
   },
@@ -85,6 +88,7 @@ const styles = {
     marginBottom: "24px"
   },
   fieldLabel: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#737373",
     fontSize: "12px",
     fontWeight: "500",
@@ -94,6 +98,7 @@ const styles = {
     textTransform: "uppercase" as const
   },
   fieldValue: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#1a1a1a",
     fontSize: "15px",
     lineHeight: "1.5",
@@ -104,6 +109,7 @@ const styles = {
     padding: "24px 0 0 0"
   },
   footerText: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#a3a3a3",
     fontSize: "12px",
     margin: "0"
@@ -113,6 +119,7 @@ const styles = {
     padding: "0 0 32px 0"
   },
   headerTitle: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#1a1a1a",
     fontSize: "20px",
     fontWeight: "600",
@@ -120,6 +127,7 @@ const styles = {
     margin: "0"
   },
   messageField: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#1a1a1a",
     fontSize: "15px",
     lineHeight: "1.7",
@@ -128,6 +136,7 @@ const styles = {
     wordWrap: "break-word" as const
   },
   timestamp: {
+    /** szum-ds-ignore no-raw-color: email clients cannot resolve CSS variables */
     color: "#a3a3a3",
     fontSize: "12px",
     marginBottom: "0",

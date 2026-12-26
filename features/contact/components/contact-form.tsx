@@ -79,7 +79,7 @@ export function ContactForm({ onSubmitAction, contactFormContent }: ContactFormP
               {/* Honeypot field - hidden from users, visible to bots */}
               <div aria-hidden="true" className="hidden">
                 <label htmlFor="website">Website</label>
-                <input autoComplete="off" id="website" tabIndex={-1} type="text" {...form.register("website")} />
+                <Input autoComplete="off" id="website" tabIndex={-1} type="text" {...form.register("website")} />
               </div>
 
               <Field data-invalid={!!formState.errors.name}>

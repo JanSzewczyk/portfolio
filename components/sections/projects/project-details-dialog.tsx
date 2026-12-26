@@ -139,13 +139,14 @@ export function ProjectDetailsDialog({ project, children, description, highlight
                 </span>
                 <div className="flex items-center gap-1.5">
                   {images.map((image, index) => (
-                    <button
+                    <Button
                       aria-current={index === current ? "true" : undefined}
                       aria-label={`Go to image ${index + 1}`}
-                      className="flex h-6 items-center"
+                      className="h-6 w-auto min-w-0 border-0 p-0 hover:bg-transparent dark:hover:bg-transparent"
                       key={image.asset?._id ?? `${project._id}-dot-${index}`}
                       onClick={() => api?.scrollTo(index)}
                       type="button"
+                      variant="ghost"
                     >
                       <span
                         className={cn(
@@ -153,7 +154,7 @@ export function ProjectDetailsDialog({ project, children, description, highlight
                           index === current ? "bg-primary w-9" : "bg-muted-foreground/30 w-6"
                         )}
                       />
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
