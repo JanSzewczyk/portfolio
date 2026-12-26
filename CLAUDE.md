@@ -1,3 +1,5 @@
+@AGENTS.md
+
 ## Tech stack (one-liner)
 - Next.js 16 (App Router/RSC) + React 19 (React Compiler) · TypeScript 7 strict · Sanity 6 CMS · Tailwind 4 + `@szum-tech/design-system` · Vitest 5 + Playwright + Storybook 11 · Biome 2 · **npm** (not pnpm)
 
