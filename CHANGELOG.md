@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.18.2](https://github.com/JanSzewczyk/portfolio/compare/v1.18.1...v1.18.2) (2026-12-27)
+
+### Bug Fixes
+
+* **projects:** keep the dialog description at body size ([348f34a](https://github.com/JanSzewczyk/portfolio/commit/348f34ac52ca8d501aff253fa6351fbee432c631))
+
+### Documentation
+
+* **storybook:** render docs canvas on the app background ([a8ca393](https://github.com/JanSzewczyk/portfolio/commit/a8ca3937cde944225ff15142f45fba28fa8830ab)), references [#f5f5f5](https://github.com/JanSzewczyk/portfolio/issues/f5f5f5)
+
+### Build System
+
+* **deps:** upgrade design system to 5.26.4 ([506e45b](https://github.com/JanSzewczyk/portfolio/commit/506e45b443d5a8a42ed7cd52286bbd637af8d8d2))
+* set up design system agent tooling ([1b13ea8](https://github.com/JanSzewczyk/portfolio/commit/1b13ea8036fa72eaff3e87cefd8255b86a4b6ee1))
+
 ## [1.18.1](https://github.com/JanSzewczyk/portfolio/compare/v1.18.0...v1.18.1) (2026-12-13)
 
 ### Bug Fixes
