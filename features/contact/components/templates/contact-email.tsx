@@ -1,4 +1,4 @@
-import { Body, Container, Head, Heading, Html, Link, Section, Text } from "@react-email/components";
+import { Body, Container, Head, Heading, Html, Link, Section, Text } from "react-email";
 import type { ContactFormData } from "~/features/contact/schemas/contact.schema";
 
 /**
