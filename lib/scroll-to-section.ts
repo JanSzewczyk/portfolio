@@ -21,7 +21,7 @@ export interface ScrollToSectionOptions {
    *
    * @example
    * ```tsx
-   * scrollToSection("hero", {
+   * scrollToSection("#hero", {
    *   onAfterScroll: () => setIsMobileMenuOpen(false)
    * });
    * ```
