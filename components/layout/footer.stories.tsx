@@ -13,6 +13,88 @@ function insertSectionAboveFooter(id: Section, height: string) {
   return section;
 }
 
+/** The sRGB pixel the browser paints when the colours are stacked, bottom one first. */
+function paint(colors: Array<string>) {
+  const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (!context) {
+    throw new Error("No 2D canvas context");
+  }
+  for (const color of ["white", ...colors]) {
+    /** A canvas silently keeps the previous fill for a value it cannot parse. */
+    if (!CSS.supports("color", color)) {
+      throw new Error(`Not a colour: ${color}`);
+    }
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+  }
+  return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+}
+
+/** WCAG 2.x relative luminance. */
+function getLuminance(rgb: Array<number>) {
+  const [red = 0, green = 0, blue = 0] = rgb.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function getContrast(first: Array<number>, second: Array<number>) {
+  const [darker = 0, lighter = 0] = [getLuminance(first), getLuminance(second)].sort((a, b) => a - b);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+/** Background colours behind the element, the page's first. */
+function getBackdrop(element: Element) {
+  const colors: Array<string> = [];
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    colors.unshift(getComputedStyle(node).backgroundColor);
+  }
+  return colors;
+}
+
+/** A Tailwind ring is the box-shadow layer that has a spread and no offset or blur. */
+function getRingColor(element: Element) {
+  const color = getComputedStyle(element)
+    .boxShadow.split(/,(?![^(]*\))/)
+    .map((layer) => /^(.+\)) 0px 0px 0px [1-9][\d.]*px$/.exec(layer.trim())?.[1])
+    .find((match) => match !== undefined);
+  if (!color) {
+    throw new Error("The focused element has no ring");
+  }
+  return color;
+}
+
+/**
+ * WCAG 1.4.11 in the given theme: the focused element's border and ring against what surrounds it.
+ * The preview forces the dark theme, so the light one is set on the root element directly.
+ */
+async function expectFocusIndicatorContrast(theme: "light" | "dark", focus: () => Promise<HTMLElement>) {
+  const root = document.documentElement;
+  const wasDark = root.classList.contains("dark");
+  root.classList.toggle("dark", theme === "dark");
+
+  try {
+    const element = await focus();
+    await expect(element).toHaveFocus();
+    await expect(element.matches(":focus-visible")).toBe(true);
+    /** The button transitions its colours, so they are read only once that has ended. */
+    await Promise.all(element.getAnimations().map((animation) => animation.finished));
+
+    const backdrop = getBackdrop(element);
+    const surrounding = paint(backdrop);
+    /** Guards against a theme switch that did not take effect. */
+    await expect(getLuminance(surrounding) > 0.5).toBe(theme === "light");
+
+    const border = paint([...backdrop, getComputedStyle(element).borderTopColor]);
+    const ring = paint([...backdrop, getRingColor(element)]);
+    await expect(getContrast(border, surrounding)).toBeGreaterThanOrEqual(3);
+    await expect(getContrast(ring, surrounding)).toBeGreaterThanOrEqual(3);
+  } finally {
+    root.classList.toggle("dark", wasDark);
+  }
+}
+
 const meta = preview.meta({
   args: {
     footer: portfolioPageFooterBuilder.one(),
@@ -104,6 +186,28 @@ Default.test("Tab reaches Back to top after the last social link", async ({ canv
     hero.remove();
   }
 });
+
+Default.test(
+  "The focus indicator of Back to top has 3:1 contrast in the light theme",
+  async ({ canvas, userEvent, args }) => {
+    await expectFocusIndicatorContrast("light", async () => {
+      canvas.getByLabelText(args.personalInfo?.socialLinks?.at(-1)?.platform ?? "").focus();
+      await userEvent.tab();
+      return canvas.getByRole("button", { name: "Back to top" });
+    });
+  }
+);
+
+Default.test(
+  "The focus indicator of Back to top has 3:1 contrast in the dark theme",
+  async ({ canvas, userEvent, args }) => {
+    await expectFocusIndicatorContrast("dark", async () => {
+      canvas.getByLabelText(args.personalInfo?.socialLinks?.at(-1)?.platform ?? "").focus();
+      await userEvent.tab();
+      return canvas.getByRole("button", { name: "Back to top" });
+    });
+  }
+);
 
 Default.test("Renders copyright text correctly", async ({ canvas, step, args }) => {
   await step("Verify footer has contentinfo role", async () => {

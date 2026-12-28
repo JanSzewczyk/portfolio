@@ -42,6 +42,8 @@ export function Footer({ footer, personalInfo }: FooterProps) {
         <div className="text-mute mt-8 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row">
           <p>{footer?.copyrightText ? `© ${currentYear} ${footer.copyrightText}` : null}</p>
           <ScrollButton
+            /** The design system `ring` token is under 3:1 against the light page (WCAG 1.4.11). */
+            className="focus-visible:border-primary-text focus-visible:ring-primary-text"
             size="sm"
             startIcon={<ArrowUpIcon data-icon="inline-start" />}
             targetSection={Section.HERO}
