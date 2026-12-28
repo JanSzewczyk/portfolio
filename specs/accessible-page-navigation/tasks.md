@@ -18,7 +18,7 @@ flowchart LR
 
 ### T1: Respect reduced motion in section scrolling
 project: root
-status: draft
+status: review
 depends_on: []
 acceptance: AC1, AC2
 plan: High-level approach, Contracts
@@ -33,7 +33,7 @@ provides:
 
 ### T2: Back to top button in the footer
 project: root
-status: draft
+status: review
 depends_on: []
 acceptance: AC3
 plan: High-level approach, File-by-file change list › root
@@ -45,7 +45,7 @@ files: components/layout/footer.tsx, components/layout/footer.stories.tsx
 
 ### T3: Skip to content link
 project: root
-status: draft
+status: review
 depends_on: [T1]
 acceptance: AC4, AC5, AC6
 plan: High-level approach, Contracts, Risks & mitigations
@@ -61,7 +61,7 @@ notes: the anchor must be created in the client component (see `components/ui/ic
 
 ### T4: Scroll offset for the sections
 project: root
-status: draft
+status: review
 depends_on: []
 acceptance: AC6
 plan: High-level approach, File-by-file change list › root
@@ -71,7 +71,7 @@ files: components/sections/about/about-section.tsx, components/sections/about/ab
 
 ### T5: Document the accessibility behaviours
 project: root
-status: draft
+status: review
 depends_on: [T1, T2, T3]
 acceptance: AC7
 plan: File-by-file change list › root

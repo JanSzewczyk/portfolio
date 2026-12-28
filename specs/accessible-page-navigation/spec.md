@@ -1,7 +1,7 @@
 # Feature: Accessible In-page Navigation
 
 **Branch:** feature/accessible-page-navigation
-**Status:** planned
+**Status:** in-progress
 **Type:** feat  <!-- feat | fix | chore | refactor | docs -->
 **Size:** M  <!-- S | M | L: how much research and plan review /sdd:clarify and /sdd:tasks run -->
 **Owner:** JanSzewczyk
@@ -33,13 +33,13 @@ Visitors who use a keyboard or prefer reduced motion can move around the portfol
 
 <!-- Concrete, measurable. Each AC maps to one test. -->
 
-- [ ] AC1: reduced motion is on → header navigation (desktop and mobile), hero buttons and "Back to top" move to the target instantly — verified by a test of the scroll behaviour with the preference emulated
-- [ ] AC2: reduced motion is off → the same controls scroll smoothly — verified by a test of the scroll behaviour
-- [ ] AC3: the footer shows a button labelled "Back to top" with an up arrow; activating it moves the page to the hero section — verified by a test of the footer
-- [ ] AC4: first Tab on a freshly loaded page focuses a "Skip to content" link, which is not visible until focused — verified by a test of the page
-- [ ] AC5: activating "Skip to content" moves focus to the main content; the next Tab reaches the first focusable element inside it — verified by a test of the page
-- [ ] AC6: after a jump to any section or to the main content, its top is not covered by the sticky header — verified by a test of the sections' scroll offset
-- [ ] AC7: README has a section describing reduced-motion scrolling, "Back to top" and the skip link — verified by manual steps (read README)
+- [x] AC1: reduced motion is on → header navigation (desktop and mobile), hero buttons and "Back to top" move to the target instantly — verified by a test of the scroll behaviour with the preference emulated
+- [x] AC2: reduced motion is off → the same controls scroll smoothly — verified by a test of the scroll behaviour
+- [x] AC3: the footer shows a button labelled "Back to top" with an up arrow; activating it moves the page to the hero section — verified by a test of the footer
+- [x] AC4: first Tab on a freshly loaded page focuses a "Skip to content" link, which is not visible until focused — verified by a test of the page
+- [x] AC5: activating "Skip to content" moves focus to the main content; the next Tab reaches the first focusable element inside it — verified by a test of the page
+- [x] AC6: after a jump to any section or to the main content, its top is not covered by the sticky header — verified by a test of the sections' scroll offset
+- [x] AC7: README has a section describing reduced-motion scrolling, "Back to top" and the skip link — verified by manual steps (read README)
 
 ## Edge cases
 
