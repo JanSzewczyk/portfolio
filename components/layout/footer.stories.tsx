@@ -1,7 +1,17 @@
-import { expect } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import preview from "~/.storybook/preview";
+import { Section } from "~/constants/sections";
 import { portfolioPageFooterBuilder, portfolioPagePersonalInfoBuilder } from "~/tests/builders/portfolio-page.builder";
 import { Footer } from "./footer";
+
+/** Stands in for a page section above the footer; the caller removes it. */
+function insertSectionAboveFooter(id: Section, height: string) {
+  const section = document.createElement("section");
+  section.id = id;
+  section.style.height = height;
+  document.body.prepend(section);
+  return section;
+}
 
 const meta = preview.meta({
   args: {
@@ -20,6 +30,80 @@ const meta = preview.meta({
  * social media links, and dynamic copyright year.
  */
 export const Default = meta.story({ name: "Footer" });
+
+Default.test("Shows a Back to top button with an up arrow", async ({ canvas }) => {
+  const button = canvas.getByRole("button", { name: "Back to top" });
+
+  await expect(button).toBeVisible();
+  /** The icon is decorative, so only its lucide class tells an up arrow from any other icon. */
+  await expect(button.querySelector("svg.lucide-arrow-up")).toBeVisible();
+});
+
+Default.test("Activating Back to top moves the page to the hero section", async ({ canvas, userEvent }) => {
+  const hero = insertSectionAboveFooter(Section.HERO, "200vh");
+  /** Sits above the hero, so neither the page top nor another section passes for the hero. */
+  const otherSection = insertSectionAboveFooter(Section.CONTACT, "100vh");
+
+  try {
+    window.scrollTo({ behavior: "instant", top: document.documentElement.scrollHeight });
+    await expect(hero.getBoundingClientRect().top).toBeLessThan(-100);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Back to top" }));
+
+    await waitFor(() => expect(Math.abs(hero.getBoundingClientRect().top)).toBeLessThan(2), { timeout: 5000 });
+  } finally {
+    hero.remove();
+    otherSection.remove();
+    window.scrollTo({ behavior: "instant", top: 0 });
+  }
+});
+
+Default.test("Activating Back to top without a hero section does nothing", async ({ canvas, userEvent }) => {
+  await expect(document.getElementById(Section.HERO)).not.toBeInTheDocument();
+
+  const original = { scrollIntoView: Element.prototype.scrollIntoView, scrollTo: window.scrollTo };
+  const scrollIntoView = fn();
+  const scrollTo = fn();
+  const onError = fn();
+  const hash = window.location.hash;
+  Element.prototype.scrollIntoView = scrollIntoView;
+  window.scrollTo = scrollTo;
+  window.addEventListener("error", onError);
+
+  try {
+    await userEvent.click(canvas.getByRole("button", { name: "Back to top" }));
+
+    await expect(onError).not.toHaveBeenCalled();
+    await expect(scrollIntoView).not.toHaveBeenCalled();
+    await expect(scrollTo).not.toHaveBeenCalled();
+    await expect(window.location.hash).toBe(hash);
+  } finally {
+    window.removeEventListener("error", onError);
+    Element.prototype.scrollIntoView = original.scrollIntoView;
+    window.scrollTo = original.scrollTo;
+  }
+});
+
+Default.test("Tab reaches Back to top after the last social link", async ({ canvas, userEvent, args }) => {
+  const lastPlatform = args.personalInfo?.socialLinks?.at(-1)?.platform;
+  if (!lastPlatform) {
+    throw new Error("The story needs a social link to tab from");
+  }
+  const hero = insertSectionAboveFooter(Section.HERO, "1px");
+  const scrollIntoView = fn();
+  hero.scrollIntoView = scrollIntoView;
+
+  try {
+    canvas.getByLabelText(lastPlatform).focus();
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Back to top" })).toHaveFocus();
+
+    await userEvent.keyboard("{Enter}");
+    await expect(scrollIntoView).toHaveBeenCalledOnce();
+  } finally {
+    hero.remove();
+  }
+});
 
 Default.test("Renders copyright text correctly", async ({ canvas, step, args }) => {
   await step("Verify footer has contentinfo role", async () => {
@@ -118,4 +202,16 @@ Default.test("Keyboard navigation", async ({ canvas, step, userEvent, args }) =>
       }
     });
   }
+});
+
+export const WithoutContent = meta.story({
+  args: {
+    footer: null,
+    personalInfo: null
+  },
+  name: "Footer Without Content"
+});
+
+WithoutContent.test("Keeps the Back to top button when the CMS returns nothing", async ({ canvas }) => {
+  await expect(canvas.getByRole("button", { name: "Back to top" })).toBeVisible();
 });

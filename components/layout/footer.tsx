@@ -1,5 +1,8 @@
+import { ArrowUpIcon } from "lucide-react";
+import { ScrollButton } from "~/components/sections/scroll-button";
 import { IconLinkButton } from "~/components/ui/icon-link-button";
 import type { IconName } from "~/components/ui/react-icon";
+import { Section } from "~/constants/sections";
 import { env } from "~/data/env/client";
 import type { PortfolioPageQueryResult } from "~/lib/sanity/types";
 
@@ -17,7 +20,7 @@ export function Footer({ footer, personalInfo }: FooterProps) {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="text-center md:text-left">
             <p className="font-semibold">{personalInfo?.name}</p>
-            <p className="text-muted-foreground text-sm">{personalInfo?.title}</p>
+            <p className="text-mute">{personalInfo?.title}</p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -36,8 +39,16 @@ export function Footer({ footer, personalInfo }: FooterProps) {
           </div>
         </div>
 
-        <div className="text-muted-foreground mt-8 flex flex-col items-center justify-between gap-4 border-t pt-8 text-sm md:flex-row">
+        <div className="text-mute mt-8 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row">
           <p>{footer?.copyrightText ? `© ${currentYear} ${footer.copyrightText}` : null}</p>
+          <ScrollButton
+            size="sm"
+            startIcon={<ArrowUpIcon data-icon="inline-start" />}
+            targetSection={Section.HERO}
+            variant="ghost"
+          >
+            Back to top
+          </ScrollButton>
           <p className="text-muted-foreground">v{env.NEXT_PUBLIC_APP_VERSION}</p>
         </div>
       </div>
