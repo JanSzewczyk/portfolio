@@ -42,16 +42,15 @@ ESLint + Prettier pair with one fast binary. npm (not pnpm/yarn) is deliberate �
 
 ## 2. Run/build commands
 
-| Project | Path | test | coverage | typecheck | lint | dev |
-|---------|------|------|----------|-----------|------|-----|
-| root | . | `npm run test` | `npm run test:coverage` | `npm run type-check` | `npm run biome:check` | `npm run dev` |
+| Project | Path | test | coverage | typecheck | lint | e2e | dev |
+|---------|------|------|----------|-----------|------|-----|-----|
+| root | . | `npm run test` | `npm run test:coverage` | `npm run type-check` | `npm run biome:check` | `npm run test:e2e` | `npm run dev` |
 
 Other commands:
 
 - `build` — `npm run build`: production build
 - `test:unit` — `npm run test:unit`: unit project only
 - `test:storybook` — `npm run test:storybook`: Storybook interaction tests
-- `test:e2e` — `npm run test:e2e`: Playwright E2E
 - `ds:check` — `npm run ds:check`: design-system conventions
 - `sanity:typegen` — `npm run sanity:typegen`: regenerate Sanity types after schema changes
 - `storybook:dev` — `npm run storybook:dev`: run Storybook locally
