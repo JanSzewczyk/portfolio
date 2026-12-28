@@ -2,6 +2,7 @@
 
 **Spec:** `specs/projects-extended-details-dialog/spec.md`
 **Plan:** `specs/projects-extended-details-dialog/plan.md`
+**Epic:** PEDD
 
 ## Epic E1: Sanity data model & content
 
