@@ -20,7 +20,7 @@ export function Footer({ footer, personalInfo }: FooterProps) {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="text-center md:text-left">
             <p className="font-semibold">{personalInfo?.name}</p>
-            <p className="text-mute">{personalInfo?.title}</p>
+            <p className="text-muted-foreground text-sm">{personalInfo?.title}</p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -39,7 +39,7 @@ export function Footer({ footer, personalInfo }: FooterProps) {
           </div>
         </div>
 
-        <div className="text-mute mt-8 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row">
+        <div className="text-muted-foreground mt-8 flex flex-col items-center justify-between gap-4 border-t pt-8 text-sm md:flex-row">
           <p>{footer?.copyrightText ? `© ${currentYear} ${footer.copyrightText}` : null}</p>
           <ScrollButton
             /** The design system `ring` token is under 3:1 against the light page (WCAG 1.4.11). */
