@@ -7,7 +7,7 @@
 
 Make the one shared scroll helper choose the behaviour from the reduced-motion preference at call time, so header, hero and footer controls follow it without changes of their own (rejected: a CSS rule, which does not affect a scripted `behavior: "smooth"`; a React hook, which would push the preference into every caller). "Back to top" is the existing `ScrollButton` aimed at the hero section.
 
-The skip link is a small client component with a native `<a href="#main-content">` inside the DS `Button asChild`, so the browser moves focus without script (rejected: `next/link`, which leaves focus untouched; an anchor created in the Server Component, which broke hydration before, see `components/ui/icon-link-button.tsx`). Scroll offset is a `scroll-mt-16` class on each jump target (rejected: `scroll-padding-top` on `html`, which also shifts other scrolls).
+The skip link is a small client component with a native `<a href="#main-content">` inside the DS `Button asChild`, so the browser moves focus without script (rejected: `next/link`, which leaves focus untouched; an anchor created in the Server Component, which broke hydration before, see `components/ui/icon-link-button.tsx`). The link collapses only when neither focused nor pressed (`not-focus:not-active:sr-only`, WebKit takes focus off a pressed link) and has an opaque `hover:bg-primary` fill (the DS translucent one fails 4.5:1). A `mousedown` listener on `<main>` removes `tabindex` so clicks in the content do not focus it; activating the link restores it. Scroll offset is a `scroll-mt-17` class (the header is 65px) on each jump target (rejected: `scroll-padding-top` on `html`, which also shifts other scrolls).
 
 ## Contracts
 
@@ -22,17 +22,17 @@ The skip link is a small client component with a native `<a href="#main-content"
 - `constants/sections.ts` — `MAIN_CONTENT_ID`
 - `components/layout/footer.tsx` — "Back to top" with up arrow (reuses `ScrollButton`)
 - `components/layout/footer.stories.tsx` — AC3
-- `components/layout/skip-link.tsx` (new) — skip link, `sr-only` until focused
+- `components/layout/skip-link.tsx` (new) — skip link, `sr-only` until focused or pressed
 - `components/layout/skip-link.stories.tsx` (new) — AC4, AC5
 - `components/layout/index.ts` — export `SkipLink`
 - `app/(app)/page.tsx` — `SkipLink` before `Navigation`; `id`, `tabIndex={-1}` and scroll offset on `<main>`
-- `components/sections/hero-section.tsx` — `scroll-m-16` stays; no change unless needed
-- `components/sections/about/about-section.tsx` — `scroll-mt-16`
-- `components/sections/skills/skills-section.tsx` — `scroll-mt-16`
-- `components/sections/projects/projects-section.tsx` — `scroll-mt-16`
-- `components/sections/experience-section.tsx` — `scroll-mt-16`
-- `components/sections/education/education-section.tsx` — `scroll-mt-16`
-- `components/sections/contact-section.tsx` — `scroll-mt-16`
+- `components/sections/hero-section.tsx` — `scroll-mt-17`; its story checks the class (`hero-section.stories.tsx`)
+- `components/sections/about/about-section.tsx` — `scroll-mt-17`
+- `components/sections/skills/skills-section.tsx` — `scroll-mt-17`
+- `components/sections/projects/projects-section.tsx` — `scroll-mt-17`
+- `components/sections/experience-section.tsx` — `scroll-mt-17`
+- `components/sections/education/education-section.tsx` — `scroll-mt-17`
+- `components/sections/contact-section.tsx` — `scroll-mt-17`
 - `tests/e2e/accessibility-navigation.e2e.ts` (new) — AC4, AC5, AC6 on the running page
 - `README.md` — AC7
 

@@ -38,7 +38,7 @@ Visitors who use a keyboard or prefer reduced motion can move around the portfol
 - [x] AC3: the footer shows a button labelled "Back to top" with an up arrow; activating it moves the page to the hero section — verified by a test of the footer
 - [x] AC4: first Tab on a freshly loaded page focuses a "Skip to content" link, which is not visible until focused — verified by a test of the page
 - [x] AC5: activating "Skip to content" moves focus to the main content; the next Tab reaches the first focusable element inside it — verified by a test of the page
-- [x] AC6: after a jump to any section or to the main content, its top is not covered by the sticky header — verified by a test of the sections' scroll offset
+- [ ] AC6: after a jump to any section or to the main content, its top is not covered by the sticky header — verified by a test of the sections' scroll offset
 - [x] AC7: README has a section describing reduced-motion scrolling, "Back to top" and the skip link — verified by manual steps (read README)
 
 ## Edge cases
@@ -63,6 +63,7 @@ Visitors who use a keyboard or prefer reduced motion can move around the portfol
 - D3: only the skip link moves focus; other jumps only scroll (decided by the user)
 - D4: every section and the main content get a scroll offset for the 64px sticky header (decided by the user)
 - D5: all scripted jumps keep going through the one shared scroll helper (decided by the code at `lib/scroll-to-section.ts`)
+- D6: the offset is 68px (`scroll-mt-17`), replacing the 64px of D4: the header is 65px with its border (decided by the code at `components/layout/navigation.tsx`)
 
 ## Open questions
 
