@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Footer, Navigation } from "~/components/layout";
+import { Footer, Navigation, SkipLink } from "~/components/layout";
 import {
   AboutSection,
   ContactSection,
@@ -9,6 +9,7 @@ import {
   ProjectsSection,
   SkillsSection
 } from "~/components/sections";
+import { MAIN_CONTENT_ID } from "~/constants/sections";
 import { sendContactEmail } from "~/features/contact/server";
 import { createLogger } from "~/lib/logger";
 import { getPortfolioPageData } from "~/lib/sanity/services";
@@ -46,8 +47,9 @@ export default async function HomePage() {
 
   return (
     <>
+      <SkipLink />
       <Navigation personalInfo={portfolioPage.personalInfo} />
-      <main>
+      <main className="scroll-mt-17" id={MAIN_CONTENT_ID} tabIndex={-1}>
         <HeroSection
           documentId={portfolioPage._id}
           documentType={portfolioPage._type}
