@@ -30,7 +30,8 @@ export function SkipLink() {
   }, []);
 
   return (
-    <Button asChild className="fixed top-4 left-4 z-60 not-focus:sr-only">
+    /** `not-active`: WebKit takes focus off a pressed link. The DS hover fill is translucent and fails contrast. */
+    <Button asChild className="hover:bg-primary fixed top-4 left-4 z-60 not-focus:not-active:sr-only">
       <a href={`#${MAIN_CONTENT_ID}`} onClick={makeMainContentFocusable}>
         Skip to content
       </a>

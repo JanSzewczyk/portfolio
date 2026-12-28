@@ -16,6 +16,9 @@ const NAV_TARGETS = [
  */
 const MAX_GAP_AFTER_JUMP_PX = 4;
 
+/** WCAG 1.4.3 for text below the large size. */
+const MIN_TEXT_CONTRAST = 4.5;
+
 /** Safari on macOS leaves links and buttons out of the plain Tab order; Option+Tab visits them. */
 function getTabKey(browserName: string) {
   return browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
@@ -49,6 +52,84 @@ async function activateSkipLink(page: Page) {
   await getSkipLink(page).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
+}
+
+async function tabToSkipLink(page: Page, browserName: string) {
+  await page.keyboard.press(getTabKey(browserName));
+  await expect(getSkipLink(page)).toBeFocused();
+  await expect.poll(() => getLargerSide(getSkipLink(page))).toBeGreaterThan(50);
+}
+
+async function moveMouseToCenter(page: Page, locator: Locator) {
+  const box = await locator.boundingBox();
+  if (!box) {
+    throw new Error("The element to point at has no box");
+  }
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+}
+
+/**
+ * Puts every state change at its end at once: a press or a colour read cannot land mid-transition. A style element
+ * added by evaluate, because `addStyleTag` hangs with JavaScript disabled.
+ */
+async function disableTransitions(page: Page) {
+  await page.evaluate(() => {
+    const style = document.createElement("style");
+    style.textContent = "* { transition: none !important; }";
+    document.head.append(style);
+  });
+}
+
+/** Press and release are separate, so that a link that moves away under the pointer is caught in the act. */
+async function clickFocusedSkipLink(page: Page) {
+  await disableTransitions(page);
+  const skipLink = getSkipLink(page);
+  await moveMouseToCenter(page, skipLink);
+  await page.mouse.down();
+  expect(await getLargerSide(skipLink), "the link collapsed under the pointer").toBeGreaterThan(50);
+  await page.mouse.up();
+}
+
+/**
+ * WCAG contrast of the label, painted on a canvas so that any CSS colour syntax works. The fill goes over the page
+ * background and over the page's text colour: a translucent fill also has to hold with header text showing through.
+ */
+async function getLabelContrast(locator: Locator) {
+  return locator.evaluate((element) => {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) {
+      throw new Error("No 2d context");
+    }
+
+    function getLuminance(context: CanvasRenderingContext2D, layers: Array<string>) {
+      for (const layer of layers) {
+        context.fillStyle = layer;
+        context.fillRect(0, 0, 1, 1);
+      }
+      const [red = 0, green = 0, blue = 0] = [...context.getImageData(0, 0, 1, 1).data].map((channel) => {
+        const value = channel / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    }
+
+    const { backgroundColor: fill, color: label } = getComputedStyle(element);
+    const page = getComputedStyle(document.body);
+    const [overPage = 0, overText = 0] = [page.backgroundColor, page.color].map((backdrop) => {
+      const behind = getLuminance(context, [backdrop, fill]);
+      const text = getLuminance(context, [backdrop, fill, label]);
+      return (Math.max(behind, text) + 0.05) / (Math.min(behind, text) + 0.05);
+    });
+
+    return { overPage, overText };
+  });
+}
+
+async function expectReadableLabel(locator: Locator, state: string) {
+  const { overPage, overText } = await getLabelContrast(locator);
+  expect.soft(overPage, `${state}, over the page background`).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+  expect.soft(overText, `${state}, over header text`).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
 }
 
 /** A text that takes no focus, near the bottom of the page. The click is retried: before hydration it focuses main. */
@@ -117,6 +198,45 @@ test.describe("Skip to content", () => {
     await expect(page.getByRole("main")).toBeFocused();
   });
 
+  test("a mouse click on the focused link moves focus to main and the next Tab stays inside it", async ({
+    page,
+    browserName
+  }) => {
+    await tabToSkipLink(page, browserName);
+
+    await clickFocusedSkipLink(page);
+
+    await expect(page).toHaveURL(/#main-content$/);
+    await expect(page.getByRole("main")).toBeFocused();
+    await page.keyboard.press(getTabKey(browserName));
+    await expect(page.getByRole("main").getByRole("button", { name: /get in touch/i })).toBeFocused();
+  });
+
+  test("a press released outside the link activates nothing and leaves no unfocused link on screen", async ({
+    page,
+    browserName
+  }) => {
+    const skipLink = getSkipLink(page);
+    await tabToSkipLink(page, browserName);
+    const viewport = page.viewportSize() ?? { height: 720, width: 1280 };
+
+    await moveMouseToCenter(page, skipLink);
+    await page.mouse.down();
+    await page.mouse.move(viewport.width / 2, viewport.height / 2, { steps: 5 });
+    await page.mouse.up();
+
+    expect(new URL(page.url()).hash).toBe("");
+    await expect(page.getByRole("main")).not.toBeFocused();
+    /** Chromium and Firefox leave focus on the link, which then stays on screen; WebKit takes it away. */
+    await expect
+      .poll(async () => {
+        const isFocused = await skipLink.evaluate((link) => link === document.activeElement);
+        const side = await getLargerSide(skipLink);
+        return isFocused ? side > 50 : side <= 1;
+      })
+      .toBe(true);
+  });
+
   /** Strict reading of AC6: not even the header's border may lie over the target. */
   test("skipping from the page bottom leaves no pixel of main under the header (strict)", async ({ page }) => {
     await skipToContentFromPageBottom(page);
@@ -126,6 +246,31 @@ test.describe("Skip to content", () => {
     await expect.poll(() => getGapBelowHeader(page, main)).toBeLessThanOrEqual(MAX_GAP_AFTER_JUMP_PX);
   });
 });
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`Skip to content label in the ${colorScheme} theme`, () => {
+    test.use({ colorScheme });
+
+    test("keeps 4.5:1 contrast while focused, hovered and pressed", async ({ page, browserName }) => {
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${colorScheme}\\b`));
+      await disableTransitions(page);
+      const skipLink = getSkipLink(page);
+
+      await tabToSkipLink(page, browserName);
+      await expectReadableLabel(skipLink, "focused");
+
+      await moveMouseToCenter(page, skipLink);
+      await expect.poll(() => skipLink.evaluate((link) => link.matches(":hover"))).toBe(true);
+      await expectReadableLabel(skipLink, "focused and hovered");
+
+      await page.mouse.down();
+      await expect.poll(() => skipLink.evaluate((link) => link.matches(":active"))).toBe(true);
+      await expectReadableLabel(skipLink, "pressed");
+      await page.mouse.up();
+    });
+  });
+}
 
 test.describe("Keyboard use after a mouse click on content", () => {
   test.beforeEach(async ({ page }) => {
@@ -186,6 +331,16 @@ test.describe("Skip to content without client-side scripting", () => {
     await page.keyboard.press(getTabKey(browserName));
     await expect(getSkipLink(page)).toBeFocused();
     await page.keyboard.press("Enter");
+
+    await expect(page).toHaveURL(/#main-content$/);
+    await expect(page.getByRole("main")).toBeFocused();
+  });
+
+  test("a mouse click on the focused link moves focus to main", async ({ page, browserName }) => {
+    await page.goto("/");
+    await tabToSkipLink(page, browserName);
+
+    await clickFocusedSkipLink(page);
 
     await expect(page).toHaveURL(/#main-content$/);
     await expect(page.getByRole("main")).toBeFocused();
