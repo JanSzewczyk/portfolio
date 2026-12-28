@@ -1,4 +1,4 @@
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import preview from "~/.storybook/preview";
 import { portfolioPageHeroBuilder, portfolioPagePersonalInfoBuilder } from "~/tests/builders/portfolio-page.builder";
 import { HeroSection } from "./hero-section";
@@ -29,6 +29,52 @@ export const HeroSectionWithoutAvatar = meta.story({
     personalInfo: portfolioPagePersonalInfoBuilder.one() // No withAvatar trait = null avatar
   }
 });
+
+/** At phone width the long title wraps to several lines and the short one fits on one. */
+const LONG_TITLE = "Principal Full Stack Software Engineer and Open Source Maintainer";
+const SHORT_TITLE = "Developer";
+
+export const HeroSectionWithUnevenTitles = meta.story({
+  args: {
+    hero: portfolioPageHeroBuilder.one({ overrides: { alternativeTitles: [LONG_TITLE, SHORT_TITLE] } })
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 375 }}>
+        <Story />
+      </div>
+    )
+  ]
+});
+
+HeroSectionWithUnevenTitles.test(
+  "Keeps the content below the rotating title in place when a shorter title takes over",
+  async ({ args, canvas, canvasElement }) => {
+    const heading = canvas.getByRole("heading", { level: 1 });
+    const tagline = canvas.getByText(args.hero?.tagline ?? "");
+    /** The rotating word is hidden from assistive technology, so it has no role or name to query it by. */
+    const word = canvasElement.querySelector<HTMLElement>('[data-slot="word-rotate"]');
+    if (!word) {
+      throw new Error("The rotating title is not rendered");
+    }
+
+    /** Measured from the heading, so that neither the typing name nor the section's minimum height changes it. */
+    function getSpaceBelowHeading() {
+      return tagline.getBoundingClientRect().top - heading.getBoundingClientRect().bottom;
+    }
+
+    await expect(word).toHaveTextContent(LONG_TITLE);
+    const longTitleHeight = word.getBoundingClientRect().height;
+    const spaceWithLongTitle = getSpaceBelowHeading();
+
+    await waitFor(() => expect(word).toHaveTextContent(SHORT_TITLE), { timeout: 5000 });
+
+    await expect(word.getBoundingClientRect().height, "the titles do not differ in height").toBeLessThan(
+      longTitleHeight
+    );
+    await expect(getSpaceBelowHeading()).toBeCloseTo(spaceWithLongTitle, 0);
+  }
+);
 
 // ============================================================================
 // Tests for HeroSectionWithAvatar

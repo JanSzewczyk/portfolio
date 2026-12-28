@@ -132,6 +132,76 @@ async function expectReadableLabel(locator: Locator, state: string) {
   expect.soft(overText, `${state}, over header text`).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
 }
 
+/** The rotating hero word is hidden from assistive technology, so it has no role or name to query it by. */
+function getRotatingTitle(page: Page) {
+  return page.locator("#hero [data-slot=word-rotate]");
+}
+
+async function readRotatingTitle(page: Page) {
+  return getRotatingTitle(page).evaluate((element) => ({
+    height: element.getBoundingClientRect().height,
+    text: element.textContent
+  }));
+}
+
+/** How far one step moves the fake clock; a title change is seen at most this long after it happens. */
+const CLOCK_STEP_MS = 100;
+
+/** Moves the paused clock until the hero shows its next title; a title stays for 3.3s. */
+async function advanceToNextTitle(page: Page) {
+  const { text } = await readRotatingTitle(page);
+
+  for (let elapsed = 0; elapsed < 10_000; elapsed += CLOCK_STEP_MS) {
+    await page.clock.runFor(CLOCK_STEP_MS);
+    const title = await readRotatingTitle(page);
+    if (title.text !== text) {
+      return title;
+    }
+  }
+  throw new Error(`The hero title "${text}" did not change`);
+}
+
+/**
+ * Leaves the paused clock at the start of a title that the next one is shorter than, as a jump then has the most to
+ * lose. Titles come from the CMS: when none is taller than the one after it, any title will do.
+ */
+async function advanceToTitleBeforeAShorterOne(page: Page) {
+  const seen = new Set<string | null>();
+  let current = await advanceToNextTitle(page);
+  let target = current.text;
+
+  while (!seen.has(current.text)) {
+    seen.add(current.text);
+    const next = await advanceToNextTitle(page);
+    if (next.height < current.height) {
+      target = current.text;
+      break;
+    }
+    current = next;
+  }
+
+  while ((await advanceToNextTitle(page)).text !== target) {
+    /** Each call moves the rotation on by one title. */
+  }
+  return target ?? "";
+}
+
+/** A smooth scroll has no end event in every engine, so two equal positions in a row stand for one. */
+async function waitForScrollToSettle(page: Page) {
+  let previous = -1;
+  await expect
+    .poll(
+      async () => {
+        const current = await page.evaluate(() => window.scrollY);
+        const isSettled = current > 0 && current === previous;
+        previous = current;
+        return isSettled;
+      },
+      { intervals: [250], timeout: 10_000 }
+    )
+    .toBe(true);
+}
+
 /** A text that takes no focus, near the bottom of the page. The click is retried: before hydration it focuses main. */
 async function clickContactHeading(page: Page) {
   await expect(async () => {
@@ -384,5 +454,37 @@ test.describe("Section jumps under the sticky header", () => {
         expect(gap <= MAX_GAP_AFTER_JUMP_PX || isAtPageBottom, `the page did not jump to ${id}`).toBe(true);
       }).toPass({ timeout: 10_000 });
     }
+  });
+});
+
+test.describe("A smooth jump from the hero on a phone", () => {
+  test.use({ viewport: { height: 812, width: 375 } });
+
+  test("a title change during the scroll does not leave contact under the header", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.clock.install();
+    await page.goto("/");
+
+    /** A changing title shows that the page has hydrated. */
+    const initialTitle = (await readRotatingTitle(page)).text ?? "";
+    await expect(getRotatingTitle(page)).not.toHaveText(initialTitle, { timeout: 10_000 });
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+
+    const titleBeforeJump = await advanceToTitleBeforeAShorterOne(page);
+    /** To just before the next change, so that it lands while the page is still scrolling. */
+    await page.clock.runFor(3300 - CLOCK_STEP_MS * 2);
+    await expect(getRotatingTitle(page)).toHaveText(titleBeforeJump);
+    await page
+      .getByRole("main")
+      .getByRole("button", { name: /get in touch/i })
+      .click();
+    await page.clock.runFor(CLOCK_STEP_MS * 3);
+    await expect(getRotatingTitle(page), "the title did not change during the jump").not.toHaveText(titleBeforeJump);
+    await page.clock.resume();
+    await waitForScrollToSettle(page);
+
+    const gap = await getGapBelowHeader(page, page.locator("#contact"));
+    expect(gap, "contact is covered by the header").toBeGreaterThanOrEqual(0);
+    expect(gap, "the page did not jump to contact").toBeLessThanOrEqual(MAX_GAP_AFTER_JUMP_PX);
   });
 });

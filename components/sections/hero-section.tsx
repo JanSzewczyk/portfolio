@@ -81,8 +81,21 @@ export function HeroSection({ personalInfo, hero, documentId, documentType }: He
               {/* WordRotate renders only the active word on the client; expose the full list
                   statically so the roles are indexable and announced once. */}
               <span className="sr-only">{stegaClean(hero.alternativeTitles.join(", "))}</span>
-              <span aria-hidden="true">
-                <WordRotate animationStyle={"slide-up"} duration={3000} words={hero.alternativeTitles} />
+              <span aria-hidden="true" className="grid items-start">
+                {/** Reserves the tallest title: a hero that shrinks mid-scroll leaves the target under the header. */}
+                {[...new Set(hero.alternativeTitles)].map((title) => (
+                  <span
+                    className="invisible col-start-1 row-start-1 before:content-[attr(data-title)]"
+                    data-title={title}
+                    key={title}
+                  />
+                ))}
+                <WordRotate
+                  animationStyle={"slide-up"}
+                  containerClassName="col-start-1 row-start-1"
+                  duration={3000}
+                  words={hero.alternativeTitles}
+                />
               </span>
             </div>
           ) : null}
