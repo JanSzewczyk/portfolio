@@ -18,7 +18,7 @@ flowchart LR
 
 ### T1: Respect reduced motion in section scrolling
 project: root
-status: in-progress
+status: review
 depends_on: []
 acceptance: AC1, AC2
 plan: High-level approach, Contracts
@@ -33,7 +33,7 @@ provides:
 
 ### T2: Back to top button in the footer
 project: root
-status: in-progress
+status: review
 depends_on: []
 acceptance: AC3
 plan: High-level approach, File-by-file change list › root
@@ -61,12 +61,13 @@ notes: the anchor must be created in the client component (see `components/ui/ic
 
 ### T4: Scroll offset for the sections
 project: root
-status: in-progress
+status: review
 depends_on: []
 acceptance: AC6
 plan: High-level approach, File-by-file change list › root
 scope:
 - Add `scroll-mt-17` to the hero, about, skills, projects, experience, education and contact sections
+- The hero reserves the height of the tallest rotating title (layout only, the animation is unchanged)
 files: components/sections/about/about-section.tsx, components/sections/about/about-section.stories.tsx, components/sections/skills/skills-section.tsx, components/sections/skills/skills-section.stories.tsx, components/sections/projects/projects-section.tsx, components/sections/projects/projects-section.stories.tsx, components/sections/experience-section.tsx, components/sections/experience-section.stories.tsx, components/sections/education/education-section.tsx, components/sections/education/education-section.stories.tsx, components/sections/contact-section.tsx, components/sections/contact-section.stories.tsx, components/sections/hero-section.tsx, components/sections/hero-section.stories.tsx
 
 ### T5: Document the accessibility behaviours

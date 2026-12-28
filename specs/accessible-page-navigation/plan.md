@@ -26,7 +26,7 @@ The skip link is a small client component with a native `<a href="#main-content"
 - `components/layout/skip-link.stories.tsx` (new) — AC4, AC5
 - `components/layout/index.ts` — export `SkipLink`
 - `app/(app)/page.tsx` — `SkipLink` before `Navigation`; `id`, `tabIndex={-1}` and scroll offset on `<main>`
-- `components/sections/hero-section.tsx` — `scroll-mt-17`; its story checks the class (`hero-section.stories.tsx`)
+- `components/sections/hero-section.tsx` — `scroll-mt-17`; its the hero also reserves the height of the tallest rotating title, so a word change does not move a jump target; its stories check the class and the reserved height (`hero-section.stories.tsx`)
 - `components/sections/about/about-section.tsx` — `scroll-mt-17`
 - `components/sections/skills/skills-section.tsx` — `scroll-mt-17`
 - `components/sections/projects/projects-section.tsx` — `scroll-mt-17`
