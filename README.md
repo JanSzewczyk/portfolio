@@ -106,6 +106,7 @@ a contact form for inquiries — fully content-managed via Sanity CMS and shippe
 - [📃 Scripts Overview](#-scripts-overview)
 - [🧪 Testing](#-testing)
 - [🎨 Styling](#-styling)
+- [♿ Accessibility](#-accessibility)
 - [💻 Environment Variables](#-environment-variables)
 - [📁 Project Structure](#-project-structure)
 - [🤖 AI Development Tools](#-ai-development-tools)
@@ -260,6 +261,20 @@ Import components directly:
 ```typescript
 import { Button } from "@szum-tech/design-system";
 ```
+
+---
+
+## ♿ Accessibility
+
+- **Reduced-motion scrolling** — Header navigation (desktop and mobile), the hero buttons and "Back to top" scroll
+  through `scrollToSection` (`lib/scroll-to-section.ts`). The jump is instant when the operating system asks for reduced
+  motion and smooth otherwise; the preference is read on every jump.
+- **Back to top** — A button in the footer that scrolls to the hero section. It does not move keyboard focus.
+- **Skip to content** — The first Tab stop on the home page, visible only while focused. It is a plain link to
+  `<main id="main-content">` that moves focus there, so the next Tab reaches the first focusable element in the content.
+  It works without client-side JavaScript.
+- **Sticky header offset** — Sections and `<main>` have `scroll-mt-17` so the header does not cover a jump target. Add it
+  to every new section.
 
 ---
 
