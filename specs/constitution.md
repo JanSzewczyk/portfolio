@@ -8,7 +8,7 @@
 > upstream constraint). Without rationale, rules become folklore that future contributors
 > mechanically break.
 
-**Last reviewed:** 2026-12-12
+**Last reviewed:** 2026-12-28
 **Owners:** Jan Szewczyk (szum.tech@gmail.com)
 
 ---
@@ -42,18 +42,19 @@ ESLint + Prettier pair with one fast binary. npm (not pnpm/yarn) is deliberate �
 
 ## 2. Run/build commands
 
-| Command | Invocation | Purpose |
-|---------|------------|---------|
-| `dev` | `next dev` | local development server |
-| `build` | `next build` | production build |
-| `test` | `vitest run --passWithNoTests` | full test suite |
-| `test:unit` | `vitest run --project=unit --passWithNoTests` | unit project only |
-| `test:storybook` | `vitest --project=storybook --coverage --passWithNoTests` | Storybook interaction tests |
-| `test:e2e` | `playwright test --pass-with-no-tests` | Playwright E2E |
-| `typecheck` | `npm run type-check` → `next typegen && tsc --noEmit` | type-checker only (typegen first, then strict tsc) |
-| `lint` | `npm run biome:check` → `biome check .` | lint + format check (autofix: `npm run biome:fix`) |
-| `sanity:typegen` | `sanity schema extract && sanity typegen generate` | regenerate Sanity types after schema changes |
-| `storybook:dev` | `storybook dev -p 6006` | run Storybook locally |
+| Project | Path | test | coverage | typecheck | lint | dev |
+|---------|------|------|----------|-----------|------|-----|
+| root | . | `npm run test` | `npm run test:coverage` | `npm run type-check` | `npm run biome:check` | `npm run dev` |
+
+Other commands:
+
+- `build` — `npm run build`: production build
+- `test:unit` — `npm run test:unit`: unit project only
+- `test:storybook` — `npm run test:storybook`: Storybook interaction tests
+- `test:e2e` — `npm run test:e2e`: Playwright E2E
+- `ds:check` — `npm run ds:check`: design-system conventions
+- `sanity:typegen` — `npm run sanity:typegen`: regenerate Sanity types after schema changes
+- `storybook:dev` — `npm run storybook:dev`: run Storybook locally
 
 Non-obvious flags: `type-check` runs `next typegen` **first** so route/`PageProps` types exist
 before `tsc`. Test scripts use `--passWithNoTests` so an empty suite is green, not red.
@@ -270,4 +271,4 @@ This list protects future contributors from inheriting goals that were never agr
 - Start any feature with `/sdd:doctor check`.
 - Per feature: `/sdd:spec` → `/sdd:clarify` → `/sdd:plan` → `/sdd:tasks` → `/sdd:implement <id>` → `/sdd:review`.
 - Specs live in `specs/<feature-slug>/`; the constitution lives at `specs/constitution.md`.
-- Routing rules + installed capabilities: `specs/capabilities.md`.
+- Routing rules + installed capabilities: `specs/capabilities.yml`.
