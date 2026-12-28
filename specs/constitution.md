@@ -44,7 +44,7 @@ ESLint + Prettier pair with one fast binary. npm (not pnpm/yarn) is deliberate â
 
 | Project | Path | test | coverage | typecheck | lint | e2e | dev |
 |---------|------|------|----------|-----------|------|-----|-----|
-| root | . | `npm run test` | `npm run test:coverage` | `npm run type-check` | `npm run biome:check` | `npm run test:e2e` | `npm run dev` |
+| root | . | `npm run test` | `npm run test:coverage` | `npm run type-check` | `npm run biome:check` | `npm run build && npm run test:e2e` | `npm run dev` |
 
 Other commands:
 
