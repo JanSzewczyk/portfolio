@@ -6,7 +6,7 @@ import type { Section, SectionHref } from "~/constants/sections";
 export interface ScrollToSectionOptions {
   /**
    * Scroll behavior for the scrollIntoView method.
-   * @default "smooth"
+   * @default getScrollBehavior()
    */
   behavior?: ScrollBehavior;
 
@@ -21,7 +21,7 @@ export interface ScrollToSectionOptions {
    *
    * @example
    * ```tsx
-   * scrollToSection("#hero", {
+   * scrollToSection("hero", {
    *   onAfterScroll: () => setIsMobileMenuOpen(false)
    * });
    * ```
@@ -29,8 +29,12 @@ export interface ScrollToSectionOptions {
   onAfterScroll?: () => void;
 }
 
+export function getScrollBehavior(): ScrollBehavior {
+  return globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
 export function scrollToSection(section: Section, options: ScrollToSectionOptions = {}): void {
-  const { onAfterScroll, behavior = "smooth", block = "start" } = options;
+  const { onAfterScroll, behavior = getScrollBehavior(), block = "start" } = options;
 
   const element = document.querySelector(getSectionHref(section));
   if (element) {

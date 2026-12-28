@@ -11,3 +11,5 @@ export const Section = {
 export type Section = (typeof Section)[keyof typeof Section];
 
 export type SectionHref = `#${Section}`;
+
+export const MAIN_CONTENT_ID = "main-content";
