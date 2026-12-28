@@ -42,9 +42,36 @@ async function skipToContentFromPageBottom(page: Page) {
   await page.evaluate(() => window.scrollTo({ behavior: "instant", top: document.documentElement.scrollHeight }));
   await expect.poll(() => getGapBelowHeader(page, page.getByRole("main"))).toBeLessThan(-100);
 
+  await activateSkipLink(page);
+}
+
+async function activateSkipLink(page: Page) {
   await getSkipLink(page).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
+}
+
+/** A text that takes no focus, near the bottom of the page. The click is retried: before hydration it focuses main. */
+async function clickContactHeading(page: Page) {
+  await expect(async () => {
+    await page.locator("#contact").getByRole("heading", { level: 2 }).click();
+    await expect(page.getByRole("main")).not.toBeFocused({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+}
+
+/** The first control after the contact heading. */
+function getNameField(page: Page) {
+  return page.locator("#contact").getByRole("textbox", { exact: true, name: "Name" });
+}
+
+/** Presses Tab after a click low on the page and returns how far that scrolled it; negative means upwards. */
+async function tabFromClickedContent(page: Page, browserName: string) {
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  expect(scrollBefore, "the click was not low on the page").toBeGreaterThan(page.viewportSize()?.height ?? 0);
+
+  await page.keyboard.press(getTabKey(browserName));
+
+  return (await page.evaluate(() => window.scrollY)) - scrollBefore;
 }
 
 test.describe("Skip to content", () => {
@@ -100,6 +127,56 @@ test.describe("Skip to content", () => {
   });
 });
 
+test.describe("Keyboard use after a mouse click on content", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("click content, then Tab: focus goes to the next control and the page does not jump", async ({
+    page,
+    browserName
+  }) => {
+    await clickContactHeading(page);
+
+    const scrolledBy = await tabFromClickedContent(page, browserName);
+
+    await expect(getNameField(page)).toBeFocused();
+    await expect(getNameField(page)).toBeInViewport();
+    expect(scrolledBy, "Tab scrolled the page up").toBeGreaterThanOrEqual(-1);
+  });
+
+  test("click content, then an arrow key: main is neither focused nor outlined", async ({ page }) => {
+    await clickContactHeading(page);
+
+    await page.keyboard.press("ArrowDown");
+
+    const main = page.getByRole("main");
+    await expect(main).not.toBeFocused();
+    await expect(main).toHaveCSS("outline-style", "none");
+  });
+
+  test("skip to content, click content, then Tab: focus continues from the click", async ({ page, browserName }) => {
+    await activateSkipLink(page);
+    await clickContactHeading(page);
+
+    const scrolledBy = await tabFromClickedContent(page, browserName);
+
+    await expect(getNameField(page)).toBeFocused();
+    await expect(getNameField(page)).toBeInViewport();
+    expect(scrolledBy, "Tab scrolled the page up").toBeGreaterThanOrEqual(-1);
+  });
+
+  test("click content, then skip to content twice: main takes focus both times", async ({ page, browserName }) => {
+    await clickContactHeading(page);
+
+    await activateSkipLink(page);
+    await activateSkipLink(page);
+
+    await page.keyboard.press(getTabKey(browserName));
+    await expect(page.getByRole("main").getByRole("button", { name: /get in touch/i })).toBeFocused();
+  });
+});
+
 test.describe("Skip to content without client-side scripting", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -112,6 +189,15 @@ test.describe("Skip to content without client-side scripting", () => {
 
     await expect(page).toHaveURL(/#main-content$/);
     await expect(page.getByRole("main")).toBeFocused();
+  });
+
+  test("a second activation moves focus to main again", async ({ page }) => {
+    await page.goto("/");
+
+    await activateSkipLink(page);
+    await activateSkipLink(page);
+
+    await expect(page).toHaveURL(/#main-content$/);
   });
 });
 
