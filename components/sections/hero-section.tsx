@@ -32,7 +32,7 @@ export function HeroSection({ personalInfo, hero, documentId, documentType }: He
     .join("");
 
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] scroll-m-16 overflow-hidden" id={Section.HERO}>
+    <section className="relative min-h-[calc(100vh-4rem)] scroll-mt-17 overflow-hidden" id={Section.HERO}>
       <GridBackground />
 
       <div className="container flex min-h-[calc(100vh-4rem)] items-center py-20">

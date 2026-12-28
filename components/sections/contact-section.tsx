@@ -21,7 +21,7 @@ type ContactSectionProps = {
 
 export function ContactSection({ personalInfo, contact, sendContactAction }: ContactSectionProps) {
   return (
-    <section className="py-24" id={Section.CONTACT}>
+    <section className="scroll-mt-17 py-24" id={Section.CONTACT}>
       <div className="container">
         <SectionHeading description={contact?.heading?.description ?? ""} title={contact?.heading?.title ?? ""} />
 

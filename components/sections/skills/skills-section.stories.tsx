@@ -1,5 +1,6 @@
 import { expect } from "storybook/test";
 import preview from "~/.storybook/preview";
+import { Section } from "~/constants/sections";
 import { technologyBuilder, technologyGroupBuilder } from "~/tests/builders/portfolio-page.builder";
 import { SkillsSection } from "./skills-section";
 
@@ -86,6 +87,12 @@ SkillsSection_Story.test("Renders section heading with title and description", a
 
   const description = canvas.getByText(/the tools and technologies/i);
   await expect(description).toBeVisible();
+});
+
+SkillsSection_Story.test("Offsets its jump target by at least the sticky header's 65px", async ({ canvasElement }) => {
+  const section = canvasElement.querySelector(`#${Section.SKILLS}`);
+  if (!section) throw new Error("Section not found");
+  await expect(Number.parseFloat(getComputedStyle(section).scrollMarginTop)).toBeGreaterThanOrEqual(65);
 });
 
 SkillsSection_Story.test("Renders marquee with tech logos", async ({ canvas, args }) => {

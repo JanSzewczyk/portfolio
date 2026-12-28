@@ -53,7 +53,7 @@ export function ExperienceSection({ experience, documentId, documentType }: Expe
   }
 
   return (
-    <section className="bg-muted/30 py-24" id={Section.EXPERIENCE}>
+    <section className="bg-muted/30 scroll-mt-17 py-24" id={Section.EXPERIENCE}>
       <div className="container">
         <SectionHeading
           data-sanity={createSanityAttribute("experience.heading")}

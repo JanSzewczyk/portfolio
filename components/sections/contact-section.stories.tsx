@@ -1,5 +1,6 @@
 import { expect, fn } from "storybook/test";
 import preview from "~/.storybook/preview";
+import { Section } from "~/constants/sections";
 import { portfolioPageContactBuilder, portfolioPagePersonalInfoBuilder } from "~/tests/builders/portfolio-page.builder";
 import { ContactSection } from "./contact-section";
 
@@ -63,6 +64,12 @@ ContactSectionStory.test("Renders section heading with title and description", a
     name: "Have a question or want to work together?"
   });
   await expect(heading).toBeVisible();
+});
+
+ContactSectionStory.test("Offsets its jump target by at least the sticky header's 65px", async ({ canvasElement }) => {
+  const section = canvasElement.querySelector(`#${Section.CONTACT}`);
+  if (!section) throw new Error("Section not found");
+  await expect(Number.parseFloat(getComputedStyle(section).scrollMarginTop)).toBeGreaterThanOrEqual(65);
 });
 
 // Test 2: Email card

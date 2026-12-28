@@ -1,5 +1,6 @@
 import { expect, waitFor } from "storybook/test";
 import preview from "~/.storybook/preview";
+import { Section } from "~/constants/sections";
 import { educationBuilder, portfolioPageEducationBuilder } from "~/tests/builders/portfolio-page.builder";
 import { EducationSection } from "./education-section";
 
@@ -55,6 +56,15 @@ EducationSectionStory.test("Renders section heading with title and description",
   });
   await expect(heading).toBeVisible();
 });
+
+EducationSectionStory.test(
+  "Offsets its jump target by at least the sticky header's 65px",
+  async ({ canvasElement }) => {
+    const section = canvasElement.querySelector(`#${Section.EDUCATION}`);
+    if (!section) throw new Error("Section not found");
+    await expect(Number.parseFloat(getComputedStyle(section).scrollMarginTop)).toBeGreaterThanOrEqual(65);
+  }
+);
 
 // Test: Education card
 EducationSectionStory.test("Displays education institution and field of study", async ({ canvas }) => {

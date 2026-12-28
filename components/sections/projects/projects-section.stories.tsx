@@ -1,6 +1,7 @@
 import { expect } from "storybook/test";
 import preview from "~/.storybook/preview";
 import { ProjectsSection } from "~/components/sections";
+import { Section } from "~/constants/sections";
 import {
   portfolioPageBuilder,
   portfolioPageProjectsBuilder,
@@ -94,6 +95,12 @@ ProjectsSection_.test("Renders section heading with title and description", asyn
     });
     await expect(heading).toBeVisible();
   }
+});
+
+ProjectsSection_.test("Offsets its jump target by at least the sticky header's 65px", async ({ canvasElement }) => {
+  const section = canvasElement.querySelector(`#${Section.PROJECTS}`);
+  if (!section) throw new Error("Section not found");
+  await expect(Number.parseFloat(getComputedStyle(section).scrollMarginTop)).toBeGreaterThanOrEqual(65);
 });
 
 // Test: Renders tabs for project groups

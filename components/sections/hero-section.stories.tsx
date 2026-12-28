@@ -254,5 +254,5 @@ HeroSectionWithoutAvatar.test("Component renders within section with correct ID"
   await expect(section).toBeInTheDocument();
 
   // Verify scroll offset class
-  await expect(section?.classList.contains("scroll-m-16")).toBe(true);
+  await expect(section?.classList.contains("scroll-mt-17")).toBe(true);
 });

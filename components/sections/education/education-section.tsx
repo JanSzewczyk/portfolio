@@ -19,7 +19,7 @@ type EducationSectionProps = {
 
 export function EducationSection({ education }: EducationSectionProps) {
   return (
-    <section className="py-24" id={Section.EDUCATION}>
+    <section className="scroll-mt-17 py-24" id={Section.EDUCATION}>
       <div className="container">
         <SectionHeading
           description={education?.heading?.description ?? ""}

@@ -75,7 +75,7 @@ export function ProjectsSection({ projects, documentId, documentType }: Projects
   });
 
   return (
-    <section className="py-24" id={Section.PROJECTS}>
+    <section className="scroll-mt-17 py-24" id={Section.PROJECTS}>
       <div className="container">
         <SectionHeading
           data-sanity={createSanityAttribute("projects.heading")}

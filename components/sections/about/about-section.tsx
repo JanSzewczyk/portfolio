@@ -21,7 +21,7 @@ export function AboutSection({ about, documentId, documentType }: AboutSectionPr
   });
 
   return (
-    <section className="bg-muted/30 py-24" id={Section.ABOUT}>
+    <section className="bg-muted/30 scroll-mt-17 py-24" id={Section.ABOUT}>
       <div className="container">
         <SectionHeading
           align="left"

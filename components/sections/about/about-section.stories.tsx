@@ -1,6 +1,9 @@
 import { expect, screen, waitFor } from "storybook/test";
 import preview from "~/.storybook/preview";
-import { portfolioPageAboutBuilder } from "~/tests/builders/portfolio-page.builder";
+import { Navigation } from "~/components/layout/navigation";
+import { Section } from "~/constants/sections";
+import { scrollToSection } from "~/lib/scroll-to-section";
+import { portfolioPageAboutBuilder, portfolioPagePersonalInfoBuilder } from "~/tests/builders/portfolio-page.builder";
 import { AboutSection as AboutSectionComponent } from "./about-section";
 
 const meta = preview.meta({
@@ -164,3 +167,38 @@ NoHobbies.test("Renders gracefully without hobbies", async ({ canvas }) => {
   const section = canvas.getByRole("region");
   await expect(section).toBeVisible();
 });
+
+AboutSection.test("Offsets its jump target by at least the sticky header's 65px", async ({ canvasElement }) => {
+  const section = canvasElement.querySelector(`#${Section.ABOUT}`);
+  if (!section) throw new Error("Section not found");
+  await expect(Number.parseFloat(getComputedStyle(section).scrollMarginTop)).toBeGreaterThanOrEqual(65);
+});
+
+/** The section below the real sticky header, with room above and below so the jump is not clamped. */
+export const BelowStickyHeader = meta.story({
+  decorators: [
+    (Story) => (
+      <>
+        <Navigation personalInfo={portfolioPagePersonalInfoBuilder.one()} />
+        <div className="h-screen" />
+        <Story />
+        <div className="h-screen" />
+      </>
+    )
+  ],
+  tags: ["test-only"]
+});
+
+BelowStickyHeader.test(
+  "A jump leaves the section top below the whole sticky header",
+  async ({ canvas, canvasElement }) => {
+    const header = canvas.getByRole("banner");
+    const section = canvasElement.querySelector(`#${Section.ABOUT}`);
+    await expect(section).toBeInTheDocument();
+
+    scrollToSection(Section.ABOUT, { behavior: "instant" });
+
+    await expect(header.getBoundingClientRect().top).toBe(0);
+    await expect(section?.getBoundingClientRect().top).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom);
+  }
+);

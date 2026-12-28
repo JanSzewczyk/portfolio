@@ -26,7 +26,7 @@ export function SkillsSection({ skills, topSkills, documentId, documentType }: S
   const marqueeItems = topSkills.map((tech) => ({ tech }));
 
   return (
-    <section className="py-24" id={Section.SKILLS}>
+    <section className="scroll-mt-17 py-24" id={Section.SKILLS}>
       <div className="container">
         <SectionHeading
           data-sanity={createSanityAttribute("skills.heading")}
