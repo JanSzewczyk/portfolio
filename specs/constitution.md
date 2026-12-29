@@ -22,7 +22,7 @@
 - **UI:** Tailwind CSS 4 + `@szum-tech/design-system` (semantic tokens + components)
 - **UI authoring workflow:** Claude Design (claude.ai/design) as the design source; the `/design-sync` skill (+ `DesignSync` tool) generates/syncs views and the local component library against the Claude Design project — incrementally, one component at a time, never a wholesale replace
 - **Validation:** Zod 4 · typed env via `@t3-oss/env-nextjs` (`data/env/`)
-- **Logging:** Pino 10 (structured, via the project logger in `lib/logger`)
+- **Logging:** LogTape (structured), configured once in `lib/logging.ts` and started by `instrumentation.ts`
 - **Tests:** Vitest 5 (unit + Storybook project) · Playwright (E2E) · Storybook 11
 - **Lint / format:** Biome 2 (single tool for both lint and format)
 
@@ -65,7 +65,7 @@ before `tsc`. Test scripts use `--passWithNoTests` so an empty suite is green, n
 Single Next.js App-Router application. The public portfolio site lives in `app/(app)/`, the Sanity
 Studio is mounted at `app/studio/`, and route handlers sit in `app/api/`. Domain logic lives in
 self-contained feature packages under `features/<name>/`; shared infrastructure lives in `lib/`
-(`sanity`, `logger`, `seo`, `server-action`), `services/`, and validated env in `data/env/`.
+(`sanity`, `logging`, `seo`, `server-action`), `services/`, and validated env in `data/env/`.
 
 > **Data-layer note:** the portable `features/**` spec in `.claude/rules/feature-architecture.md`
 > is written against a "typed ORM + Server Actions" stack. In this project the persistence layer is
@@ -76,7 +76,7 @@ self-contained feature packages under `features/<name>/`; shared infrastructure 
 flowchart LR
     Browser --> AppRouter["app/(app)/ — RSC pages"]
     AppRouter --> Features["features/<name>/"]
-    AppRouter --> Lib["lib/ (sanity, logger, seo, server-action)"]
+    AppRouter --> Lib["lib/ (sanity, logging, seo, server-action)"]
     Features --> Lib
     Lib --> Sanity[(Sanity CMS)]
     Studio["app/studio/"] --> Sanity
@@ -116,7 +116,7 @@ flowchart LR
 - **No barrel files** beyond the per-zone public-API barrels described in §3.
 - **Commits:** Conventional Commits (`feat`, `fix`, `chore`, `refactor`, `docs`, `test`).
 - **Pages/layouts:** every `page.tsx`/`layout.tsx` declares a `loadData` helper and a module-level
-  `createLogger({ module: "..." })`; no data fetching in the component body; no `*PageContent`
+  `getLogger(["app", ...])`; no data fetching in the component body; no `*PageContent`
   wrapper components.
 - **UI from Claude Design:** new views/components are authored in Claude Design and brought into the
   repo with the `/design-sync` skill (incremental, one component at a time).
@@ -245,11 +245,15 @@ const ProjectCard = (props: { items: Project[] }) => (
 - Distinguish *expected* failures (validation, auth, not-found) from *unexpected* (system bugs): the
   former return Results / call `notFound()`/`redirect()`; the latter `throw` and are caught by the
   error boundary.
-- Log with the structured Pino logger at the layer where the error originates — don't re-log higher
-  up. Always include `userId`, `operation`/route identifier, and `errorCode` on failures.
-- `lib/logger` (Pino) is server-only and carries no `import "server-only"` guard — never import it
-  in Client Components. Client-side error boundaries (`app/error.tsx`, `app/global-error.tsx`) must
-  log with `console.error` instead (see `biome-ignore lint/suspicious/noConsole`).
+- Log with `getLogger(["app", module, layer])` from `@logtape/logtape` at the layer where the error
+  originates — don't re-log higher up. Constant message, values in the properties object, a caught
+  error as `{ error }`. Always include `userId`, `operation`/route identifier, and `errorCode` on
+  failures. Never log secrets or personal data.
+- Route handlers and server actions run inside `withRequestContext` (`lib/request-context.ts`), which
+  puts the proxy's `requestId` on every line. Not pages: it reads `headers()`.
+- LogTape is configured only on the server (`lib/logging.ts`). A script or seeder must call
+  `configureLogging()` itself, or it logs nothing. Client-side error boundaries (`app/error.tsx`,
+  `app/global-error.tsx`) log with `console.error` (see `biome-ignore lint/suspicious/noConsole`).
 
 ---
 

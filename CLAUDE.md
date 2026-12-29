@@ -11,7 +11,7 @@
 - `lint`: `npm run biome:check` (autofix: `biome:fix`)
 
 ## Architecture (one sentence)
-Single Next.js App-Router app — public site in `app/(app)/`, Sanity Studio in `app/studio/`, route handlers in `app/api/`; domain logic in self-contained `features/<name>/` packages, shared code in `lib/` (sanity, logger, seo, server-action), `services/`, and validated env in `data/env/`.
+Single Next.js App-Router app — public site in `app/(app)/`, Sanity Studio in `app/studio/`, route handlers in `app/api/`; domain logic in self-contained `features/<name>/` packages, shared code in `lib/` (sanity, logging, seo, server-action), `services/`, and validated env in `data/env/`.
 
 ## Most-broken rules (top WHAT-NOT-TO-DO items)
 

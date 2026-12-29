@@ -239,7 +239,7 @@ export const technologyBuilder = build<PortfolioTechnology>({
       "Zod",
       "Radix UI",
       "Sanity",
-      "Pino"
+      "LogTape"
     )
   }
 });

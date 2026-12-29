@@ -19,7 +19,7 @@ export const env = createEnv({
       .transform((value) => value === "true" || value === "1"),
     // Google Search Console site verification
     GOOGLE_SITE_VERIFICATION: z.string().optional(),
-    LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace"]).optional().default("info"),
+    LOG_LEVEL: z.enum(["fatal", "error", "warning", "info", "debug", "trace"]).optional().default("info"),
     NODE_ENV: z.enum(["development", "test", "production"]),
     // Resend
     RESEND_API_KEY: z.string().min(1),

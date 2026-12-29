@@ -22,7 +22,6 @@ features/{domain}/
 ├── server/
 │   ├── actions/
 │   │   ├── {verb}-{domain}.action.ts
-│   │   ├── logger.ts               # createLogger({ module: "domain-actions" })
 │   │   ├── map-service-error.ts    # error code → Polish user message
 │   │   └── {domain}-actions.test.ts
 │   ├── db/
@@ -304,7 +303,7 @@ Rules that apply regardless of the underlying persistence technology:
 - **Cross-entity operations** (touching an entity owned by another feature) live in
   `features/shared/server/db/{entity}/mutations.ts`, never duplicated into the calling feature.
 - Register new tables/collections in the project's central schema registry.
-- Logger: `createLogger({ module: "domain-db" })`.
+- Logger: `getLogger(["app", "domain", "db"])`.
 
 ---
 
@@ -356,8 +355,7 @@ never from `server/db/schema`.
 
 ## Logging
 
-`createLogger({ module: "{domain}-{layer}" })` per file (e.g. `domain-actions`, `domain-db`,
-`templates-service`) — see CLAUDE.md's Logging section for the `userId`/`operation`/`errorCode`
+`getLogger(["app", "{domain}", "{layer}"])` per file (e.g. `["app", "domain", "actions"]`) — see CLAUDE.md's Logging section for the `userId`/`operation`/`errorCode`
 field convention, which applies here unchanged.
 
 ---
@@ -373,7 +371,7 @@ field convention, which applies here unchanged.
 - [ ] `server/permissions.ts` — `canDoX` guards
 - [ ] `server/services/{domain}.service.ts` — guard chain, `cache()` on reads, re-export shared types
 - [ ] `server/actions/{verb}-{domain}.action.ts` — thin, auth check, revalidate
-- [ ] `server/actions/map-service-error.ts` + `logger.ts`
+- [ ] `server/actions/map-service-error.ts`
 - [ ] `components/` — co-located stories, no imports from `server/` in client components
 - [ ] `test/builders/` — builders import from `types/`, not from `server/`
 - [ ] Schema unit tests + action unit tests
