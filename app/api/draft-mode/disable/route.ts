@@ -1,17 +1,17 @@
+import { getLogger } from "@logtape/logtape";
 import { draftMode } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
-import { createLogger } from "~/lib/logger";
+import { withRequestContext } from "~/lib/request-context";
 
-const draftModeLogger = createLogger({
-  endpoint: "/api/draft-mode/disable",
-  module: "api"
-});
+const log = getLogger(["app", "draft-mode", "api"]);
 
-export async function GET(request: NextRequest) {
-  draftModeLogger.info("Draft mode disable requested");
+export function GET(request: NextRequest) {
+  return withRequestContext(async () => {
+    log.info("Draft mode disable requested");
 
-  (await draftMode()).disable();
+    (await draftMode()).disable();
 
-  draftModeLogger.info("Draft mode disabled, redirecting to home");
-  return NextResponse.redirect(new URL("/", request.url));
+    log.info("Draft mode disabled, redirecting to home");
+    return NextResponse.redirect(new URL("/", request.url));
+  });
 }

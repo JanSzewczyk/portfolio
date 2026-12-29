@@ -19,21 +19,6 @@ vi.mock("resend", () => ({
   }
 }));
 
-vi.mock("~/lib/logger", () => {
-  const mockLogger = {
-    debug: vi.fn(),
-    error: vi.fn(),
-    info: vi.fn(),
-    warn: vi.fn(),
-    withError: vi.fn(),
-    withMetadata: vi.fn()
-  };
-  mockLogger.withError.mockReturnValue(mockLogger);
-  mockLogger.withMetadata.mockReturnValue(mockLogger);
-
-  return { createLogger: vi.fn(() => mockLogger) };
-});
-
 vi.mock("~/data/env/server", () => ({
   env: {
     RESEND_API_KEY: "test-api-key",

@@ -91,7 +91,7 @@ a contact form for inquiries — fully content-managed via Sanity CMS and shippe
 ### 🔧 Developer Experience
 
 - **T3 Env** (`@t3-oss/env-nextjs`) for build-time validated environment variables
-- **Pino 10** structured logging with request ID tracking via `proxy.ts`
+- **LogTape** structured logging with a request ID from `proxy.ts` on every handler line
 - Built-in health check endpoint at `/api/health` (aliases: `/healthz`, `/health`, `/ping`)
 - Bundle analysis via `next experimental-analyze`
 - Path alias `~/*` for clean absolute imports
@@ -303,7 +303,7 @@ Optional:
 ```env
 # Sanity API version for the app client (default: 2026-01-27)
 NEXT_PUBLIC_SANITY_API_VERSION=2026-01-27
-# fatal | error | warn | info | debug | trace (default: info)
+# fatal | error | warning | info | debug | trace (default: info)
 LOG_LEVEL=info
 # Google Search Console HTML tag token
 GOOGLE_SITE_VERIFICATION=
@@ -351,7 +351,8 @@ portfolio/
 ├── lib/
 │   ├── sanity/           # Sanity client, queries, schema types
 │   ├── seo/              # SEO utilities, structured data builders
-│   ├── logger.ts         # Pino logger
+│   ├── logging.ts        # LogTape configuration
+│   ├── request-context.ts # request ID for handlers
 │   └── server-action.ts  # Server action helpers
 ├── tests/
 │   ├── e2e/              # Playwright E2E tests
@@ -359,9 +360,10 @@ portfolio/
 │   └── unit/             # Vitest unit setup
 ├── types/                # TypeScript declarations & resets
 ├── public/               # Static assets
-├── proxy.ts              # Edge request logging with request IDs
+├── instrumentation.ts    # Configures logging at server start
+├── proxy.ts              # Request logging with request IDs
 ├── biome.json            # Biome lint/format config
-├── next.config.ts        # Next.js config (React Compiler, Pino externals)
+├── next.config.ts        # Next.js config (React Compiler)
 └── vitest.config.ts      # Vitest projects (unit + storybook)
 ```
 
@@ -375,7 +377,7 @@ portfolio/
 
 ### Important Configuration Files
 
-- **`next.config.ts`** — Enables React Compiler, externalizes Pino, bundle analyzer
+- **`next.config.ts`** — Enables React Compiler, optimized package imports, image sources and health check rewrites
 - **`proxy.ts`** — Request logging middleware with request ID propagation
 - **`biome.json`** — Lint + format ruleset (replaces ESLint + Prettier)
 - **`release.config.js`** — Semantic-release configuration

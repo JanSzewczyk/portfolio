@@ -5,8 +5,8 @@ import * as React from "react";
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   React.useEffect(() => {
-    // Client error boundary — log to the browser console. The server-side Pino logger must NOT be
-    // imported here: it pulls Pino into the client bundle and does not run in the browser.
+    // Client error boundary — log to the browser console. No logger is configured in the browser,
+    // so a LogTape call here would write nothing.
     // biome-ignore lint/suspicious/noConsole: client error boundary logs to the browser console
     console.error("Global error occurred", {
       digest: error.digest,

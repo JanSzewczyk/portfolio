@@ -1,3 +1,4 @@
+import { getLogger } from "@logtape/logtape";
 import { notFound } from "next/navigation";
 import { Footer, Navigation } from "~/components/layout";
 import {
@@ -10,19 +11,16 @@ import {
   SkillsSection
 } from "~/components/sections";
 import { sendContactEmail } from "~/features/contact/server";
-import { createLogger } from "~/lib/logger";
 import { getPortfolioPageData } from "~/lib/sanity/services";
 import { getTopSkills } from "~/services/tech.service";
 
-const logger = createLogger({ module: "home-page" });
+const log = getLogger(["app", "home", "page"]);
 
 async function loadData() {
   const [error, portfolioPage] = await getPortfolioPageData();
 
   if (error) {
-    logger
-      .withMetadata({ errorMessage: error.message, errorName: error.name })
-      .error("Failed to load portfolio page data");
+    log.error("Failed to load portfolio page data", { error });
 
     // Expected "no content" → 404; anything else is an unexpected server error → error boundary
     if (error.name === "PortfolioPageNotFoundError") {
@@ -34,9 +32,7 @@ async function loadData() {
 
   const topSkills = getTopSkills(portfolioPage);
 
-  logger
-    .withMetadata({ portfolioPageId: portfolioPage._id, topSkillsCount: topSkills.length })
-    .info("Loaded portfolio page data");
+  log.info("Loaded portfolio page data", { portfolioPageId: portfolioPage._id, topSkillsCount: topSkills.length });
 
   return { portfolioPage, topSkills };
 }
