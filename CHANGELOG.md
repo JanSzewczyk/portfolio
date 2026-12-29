@@ -3,6 +3,44 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.18.3](https://github.com/JanSzewczyk/portfolio/compare/v1.18.2...v1.18.3) (2026-12-29)
+
+### Bug Fixes
+
+* **contact:** log only the error code of a failed send ([c7192f7](https://github.com/JanSzewczyk/portfolio/commit/c7192f706f66fd8e12cbb72100b7c9a5f68594ca))
+
+### Miscellaneous Chores
+
+* **deps:** clean up package.json ([4f1becf](https://github.com/JanSzewczyk/portfolio/commit/4f1becf01cc0aa1788847a9060543c5eb55f2610))
+* **deps:** resolve security audit findings ([a9f62e5](https://github.com/JanSzewczyk/portfolio/commit/a9f62e53e587a8e425e0c57bb4daedb87e9a80d5))
+* remove the project rule files ([d5ecf73](https://github.com/JanSzewczyk/portfolio/commit/d5ecf73161bd2f3396a51c6ceab4b7fc7aee78fb))
+* **sdd:** add the e2e command to the constitution ([d8a2751](https://github.com/JanSzewczyk/portfolio/commit/d8a2751d55a60113bbc006859691e52063965c75))
+* **sdd:** build before the e2e command ([367657d](https://github.com/JanSzewczyk/portfolio/commit/367657d1f291f5c8c08986944d8775d5015bbee4))
+* **sdd:** format capabilities.yml with biome ([2d8c84a](https://github.com/JanSzewczyk/portfolio/commit/2d8c84ae97d88704c90cfe13df578ae02fc57c86))
+* **sdd:** update setup to sdd 2.13.1 ([2929c2a](https://github.com/JanSzewczyk/portfolio/commit/2929c2a8576af6d86effb62fce470c1fc5fda99a))
+* **sdd:** upgrade setup to sdd 2.10.0 ([4cbfee5](https://github.com/JanSzewczyk/portfolio/commit/4cbfee5f4fdc502c2c0d33adedc37ec5be900838))
+
+### Code Refactoring
+
+* **logging:** replace LogLayer and Pino with LogTape ([374b5db](https://github.com/JanSzewczyk/portfolio/commit/374b5db5d53baf248bfc3e6bd505d40f02391fb3))
+
+### Build System
+
+* **deps-dev:** replace the TypeScript 6 alias with typescript 7.1.2 ([2c1e690](https://github.com/JanSzewczyk/portfolio/commit/2c1e690f082342877cce2fed70465ef08dc96bb1))
+* **deps-dev:** update biome to 2.6.12, knip to 6.58.0 and semantic-release to 26.0.3 ([ad3156d](https://github.com/JanSzewczyk/portfolio/commit/ad3156d423fa5ca83e763c61a09eca998a859ea1))
+* **deps-dev:** update playwright to 1.66.1 ([892b3b9](https://github.com/JanSzewczyk/portfolio/commit/892b3b95861684d9dc404785d2cb6cf136cf2ae6))
+* **deps-dev:** update storybook to 11.1.0 and @chromatic-com/storybook to 5.6.2 ([89efde1](https://github.com/JanSzewczyk/portfolio/commit/89efde153d66e988edb0d7206a4f67c61c6b74a9))
+* **deps:** migrate contact e-mail to the unified react-email package ([#208](https://github.com/JanSzewczyk/portfolio/issues/208)) ([ca1cef8](https://github.com/JanSzewczyk/portfolio/commit/ca1cef8eb70ef3354cdfca297d7b947aafc20bf9))
+* **deps:** update @hookform/resolvers to 7.1.0 and knip to 6.59.0 ([1978332](https://github.com/JanSzewczyk/portfolio/commit/1978332a22659aef660addbdab79b3efccdb71a3))
+* **deps:** update @szum-tech/design-system to 5.27.0 ([71943c8](https://github.com/JanSzewczyk/portfolio/commit/71943c84f6066e066eff682eb3df4184cd3cfe0a))
+* **deps:** update @szum-tech/design-system to 5.28.0 ([69526d0](https://github.com/JanSzewczyk/portfolio/commit/69526d06853c63a9febd4fab1668d23d2f815582))
+* **deps:** update @typescript/native to 7.1.2 and @types/react to 19.3.4 ([b60b1cf](https://github.com/JanSzewczyk/portfolio/commit/b60b1cf5b34f5472b8b79c7f2a9b58ca8105868e))
+* **deps:** update next to 16.5.3 ([8d45461](https://github.com/JanSzewczyk/portfolio/commit/8d45461e4cc7de3db1b995f1a3567f94eff2e6df))
+* **deps:** update react-hook-form to 7.94.0, @hookform/resolvers to 7.0.34 and resend to 6.51.2 ([4d0e219](https://github.com/JanSzewczyk/portfolio/commit/4d0e219f2ec3ad35515891fa9629d9cd7d889929))
+* **deps:** update sanity and @sanity/vision to 7.1.0, next-sanity to 13.6.1, @sanity/ui to 4.4.17 and sanity-plugin-markdown to 10.0.3 ([6d51edb](https://github.com/JanSzewczyk/portfolio/commit/6d51edbf3ad27aafea7a53491b992385440cbdfe))
+* **deps:** update storybook and [@storybook](https://github.com/storybook) addons to 11.1.2 ([d88b73d](https://github.com/JanSzewczyk/portfolio/commit/d88b73d2cbfb3b5ca8986b9847196c426149f842))
+* **storybook:** add the storybook.lock written by Storybook 11.1.0 ([8157a46](https://github.com/JanSzewczyk/portfolio/commit/8157a4638cf461845da278788bd6a08ba9868193))
+
 ## [1.18.2](https://github.com/JanSzewczyk/portfolio/compare/v1.18.1...v1.18.2) (2026-12-27)
 
 ### Bug Fixes
