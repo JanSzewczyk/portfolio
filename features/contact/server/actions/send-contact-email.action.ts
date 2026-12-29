@@ -60,7 +60,8 @@ export async function sendContactEmail(formData: ContactFormData): ActionRespons
       });
 
       if (error) {
-        log.error("Failed to send contact email via Resend", { error });
+        /** Not the whole provider error: its message can quote an email address. */
+        log.error("Failed to send contact email via Resend", { errorCode: error.name, statusCode: error.statusCode });
 
         return {
           error: "Failed to send email. Please try again later or contact me directly via email.",
