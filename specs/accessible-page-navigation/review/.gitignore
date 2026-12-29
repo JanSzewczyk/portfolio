@@ -1,0 +1,5 @@
+# Written by `sdd review run` (review.evidence: reports): reports are committed, screenshots and other evidence stay local.
+*
+!*/
+!.gitignore
+!*.md

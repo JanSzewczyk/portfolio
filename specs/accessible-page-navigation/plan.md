@@ -1,7 +1,7 @@
 # Plan: Accessible In-page Navigation
 
 **Spec:** `specs/accessible-page-navigation/spec.md`
-**Status:** in-progress
+**Status:** done
 
 ## High-level approach
 
