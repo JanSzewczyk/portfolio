@@ -3,6 +3,7 @@
 **Branch:** {{type}}/{{feature_slug}}
 **Status:** draft
 **Type:** {{type}}  <!-- feat | fix | chore | refactor | docs -->
+**Size:**  <!-- S | M | L: set by /sdd:clarify; how much research and plan review the feature gets -->
 **Owner:** {{author}}
 **Created:** {{date}}
 
@@ -23,9 +24,9 @@
 
 ## Acceptance criteria
 
-<!-- Concrete, measurable. Each AC maps to one test. -->
+<!-- Concrete, measurable. Each AC says how it is verified: a test, or manual steps. Ids are stable: never renumber or reuse one. -->
 
-- [ ] AC1: given input X → produces output Y
+- [ ] AC1: given input X → produces output Y — verified by <test | manual steps>
 - [ ] AC2: ...
 
 ## Edge cases
@@ -40,23 +41,17 @@
 
 - ...
 
+## Decisions
+
+<!-- What was decided while clarifying, with the reason and who decided (user, or the code at a path). -->
+
+- ...
+
 ## Open questions
 
 <!-- The /sdd:clarify phase fills these in. The owner answers them BEFORE /plan. -->
 
 - ?
-
-## Testing guidelines
-
-<!-- Test framework, test file locations, what to test at each layer -->
-
-- **TDD strategy:**
-  - **Logic** (server actions, route handlers, hooks, utilities) → classic strict TDD: write failing test first, then implementation.
-  - **UI components** (React/Next.js) → contract-first TDD in 3 phases: contract + skeleton (props interface inline in `.tsx`), then tests + Storybook story, then full implementation. This is required because a test importing a non-existent component fails with "Module not found" instead of a meaningful red.
-- Unit:
-- Integration:
-- E2E:
-- A11y (if UI):
 
 ## Dependencies & prerequisites
 
