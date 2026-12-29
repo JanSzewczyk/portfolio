@@ -36,7 +36,7 @@ ESLint + Prettier pair with one fast binary. npm (not pnpm/yarn) is deliberate �
 
 **Links:**
 - Architecture decision records: <!-- e.g. docs/adr/ — not yet established -->
-- Onboarding docs: project-root `CLAUDE.md` (operational loader) + `.claude/rules/`
+- Onboarding docs: project-root `CLAUDE.md` (operational loader)
 
 ---
 
@@ -66,11 +66,6 @@ Single Next.js App-Router application. The public portfolio site lives in `app/(
 Studio is mounted at `app/studio/`, and route handlers sit in `app/api/`. Domain logic lives in
 self-contained feature packages under `features/<name>/`; shared infrastructure lives in `lib/`
 (`sanity`, `logging`, `seo`, `server-action`), `services/`, and validated env in `data/env/`.
-
-> **Data-layer note:** the portable `features/**` spec in `.claude/rules/feature-architecture.md`
-> is written against a "typed ORM + Server Actions" stack. In this project the persistence layer is
-> **Sanity**, reached through `lib/sanity` — so where that spec says "DB layer / ORM", read "Sanity
-> client via `lib/sanity`". The zone/barrel and server/client-boundary rules still apply verbatim.
 
 ```mermaid
 flowchart LR
@@ -156,8 +151,7 @@ const ProjectCard = (props: { items: Project[] }) => (
 > ### DO NOT use arrow functions for named functions — use the `function` keyword
 >
 > **Why:** consistency across the codebase and better stack traces / hoisting. Inline arrow
-> callbacks (`array.map`, event handlers in JSX) are the only exception. See
-> `.claude/rules/code-style.md`.
+> callbacks (`array.map`, event handlers in JSX) are the only exception.
 
 > ### DO NOT use `&&` for conditional rendering in JSX — use a ternary with explicit `: null`
 >
@@ -184,7 +178,7 @@ const ProjectCard = (props: { items: Project[] }) => (
 >
 > **Why:** the feature architecture deliberately exposes **one barrel per zone** as its public API
 > and forbids a feature-root `index.ts`. Extra aggregators blur the client/server boundary and
-> create import cycles. See `.claude/rules/feature-architecture.md`.
+> create import cycles.
 
 > ### DO NOT call the Sanity client directly from components — go through `lib/sanity`
 >
@@ -213,7 +207,7 @@ const ProjectCard = (props: { items: Project[] }) => (
 >
 > **Why:** the App Router page pattern requires a `loadData` helper that owns the auth guard, error
 > handling (`notFound()` / `redirect()` / `throw`), and structured logging. Inline fetches bypass
-> that contract and the logging conventions. See `.claude/rules/nextjs-page-layout-patterns.md`.
+> that contract and the logging conventions.
 
 ---
 
