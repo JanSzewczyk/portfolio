@@ -1,7 +1,7 @@
 import { CodeIcon } from "@sanity/icons/Code";
 import { defineField, defineType } from "sanity";
 
-import { ReactIcon } from "../../../../components/ui/react-icon";
+import { ReactIcon } from "~/components/ui/react-icon";
 
 import { IconSearchInput } from "./components/icon-search-input";
 

@@ -14,7 +14,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import { getCliClient } from "sanity/cli";
 
-import { ICONS } from "../../../../components/ui/icon-registry";
+import { ICONS } from "~/components/ui/icon-registry";
 
 import { type ProjectDraftPayload, projectDraftPayloadSchema } from "./project-draft.schema";
 import {

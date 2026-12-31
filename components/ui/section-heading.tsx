@@ -1,9 +1,9 @@
 import { cn } from "@szum-tech/design-system/utils";
-import type { ReactNode } from "react";
+import type * as React from "react";
 
 interface SectionHeadingProps {
   align?: "left" | "center";
-  children?: ReactNode;
+  children?: React.ReactNode;
   className?: string;
   "data-sanity"?: string;
   description?: string;

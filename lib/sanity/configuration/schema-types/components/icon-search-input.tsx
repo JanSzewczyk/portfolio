@@ -5,7 +5,7 @@ import { Autocomplete } from "@sanity/ui/autocomplete";
 import * as React from "react";
 import type { IconType } from "react-icons";
 import { type StringInputProps, set, unset } from "sanity";
-import { ICONS } from "../../../../../components/ui/icon-registry";
+import { ICONS } from "~/components/ui/icon-registry";
 
 const ICON_NAMES = Object.keys(ICONS);
 

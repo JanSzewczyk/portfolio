@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getLogger } from "@logtape/logtape";
-import { cache } from "react";
+import * as React from "react";
 
 import { sanityFetch } from "~/lib/sanity/live";
 import { seoQuery } from "~/lib/sanity/queries";
@@ -54,4 +54,4 @@ async function getSeoData(): Promise<[null, NonNullable<SeoQueryResult>] | [Erro
  * This wraps the SEO data fetching with React's cache() utility to ensure
  * that multiple calls within the same request cycle return the same result.
  */
-export const getCachedSeoData = cache(getSeoData);
+export const getCachedSeoData = React.cache(getSeoData);

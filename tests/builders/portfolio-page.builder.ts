@@ -14,17 +14,19 @@ type PortfolioTechnology = NonNullable<PortfolioTechnologyGroup["technologies"]>
 /**
  * Helper function to build Sanity image dimensions.
  */
-const buildImageDimensions = (width: number, height: number): SanityImageDimensions => ({
-  _type: "sanity.imageDimensions",
-  aspectRatio: width / height,
-  height,
-  width
-});
+function buildImageDimensions(width: number, height: number): SanityImageDimensions {
+  return {
+    _type: "sanity.imageDimensions",
+    aspectRatio: width / height,
+    height,
+    width
+  };
+}
 
 /**
  * Helper function to build an expanded asset object for query results that dereference with `->`.
  */
-const buildExpandedAssetForQuery = (
+function buildExpandedAssetForQuery(
   width: number,
   height: number
 ): {
@@ -34,7 +36,7 @@ const buildExpandedAssetForQuery = (
     dimensions: SanityImageDimensions | null;
     lqip: string | null;
   } | null;
-} => {
+} {
   const imageId = faker.string.alphanumeric(28);
   return {
     _id: `image-${imageId}-${width}x${height}-jpg`,
@@ -44,7 +46,7 @@ const buildExpandedAssetForQuery = (
     },
     url: `https://cdn.sanity.io/images/project/dataset/${imageId}-${width}x${height}.jpg`
   };
-};
+}
 
 /**
  * Builder for PortfolioPage about section test data.

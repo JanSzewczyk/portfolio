@@ -5,7 +5,7 @@ import { Header } from "@szum-tech/design-system/components/header";
 
 import { MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import * as React from "react";
 import { ThemeToggle } from "~/components/ui/theme-toggle";
 import { NAV_ITEMS } from "~/constants/navigation";
 import type { PortfolioPageQueryResult } from "~/lib/sanity/types";
@@ -16,7 +16,7 @@ type NavigationProps = {
 };
 
 export function Navigation({ personalInfo }: NavigationProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
   return (
     <>
