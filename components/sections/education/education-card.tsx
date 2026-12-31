@@ -45,7 +45,7 @@ export function EducationCard({ education }: EducationCardProps) {
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <Badge variant="outline">{formatPeriod(education.startDate ?? "", education.endDate ?? undefined)}</Badge>
           <Badge variant="secondary">{education.degree}</Badge>
-          {education.grade && <Badge variant="secondary">GPA: {education.grade}</Badge>}
+          {education.grade ? <Badge variant="secondary">GPA: {education.grade}</Badge> : null}
         </div>
         <CardTitle>{education.fieldOfStudy}</CardTitle>
         <CardDescription>
@@ -75,7 +75,7 @@ export function EducationCard({ education }: EducationCardProps) {
             <h3 className="text-mute">Thesis</h3>
             <p className="text-heading-h3 mb-2">{education.thesis.title}</p>
             <p className="text-body-sm text-muted-foreground mb-3">{education.thesis.description}</p>
-            {thesisTechnologies.length > 0 && (
+            {thesisTechnologies.length > 0 ? (
               <div className="mb-3 flex flex-wrap gap-1.5">
                 {thesisTechnologies.map((tech) => (
                   <Badge className="font-code" key={`${education._id}-thesis-${tech._id}`} variant="outline">
@@ -84,7 +84,7 @@ export function EducationCard({ education }: EducationCardProps) {
                   </Badge>
                 ))}
               </div>
-            )}
+            ) : null}
             {education.thesis.project ? (
               <div className="border-t pt-3">
                 <h4 className="text-mute">Related Project</h4>

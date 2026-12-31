@@ -3,7 +3,7 @@
 import { Button } from "@szum-tech/design-system/components/button";
 import * as React from "react";
 
-export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset(): void }) {
   React.useEffect(() => {
     // Client error boundary — log to the browser console. No logger is configured in the browser,
     // so a LogTape call here would write nothing.

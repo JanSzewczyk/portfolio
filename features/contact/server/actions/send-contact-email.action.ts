@@ -2,7 +2,7 @@
 
 import { getLogger } from "@logtape/logtape";
 import { headers } from "next/headers";
-import { createElement } from "react";
+import * as React from "react";
 import { type CreateEmailResponseSuccess, Resend } from "resend";
 
 import { env } from "~/data/env/server";
@@ -53,7 +53,7 @@ export async function sendContactEmail(formData: ContactFormData): ActionRespons
       // Send email via Resend
       const { data, error } = await resend.emails.send({
         from: env.RESEND_FROM_EMAIL,
-        react: createElement(ContactEmail, validatedData),
+        react: React.createElement(ContactEmail, validatedData),
         replyTo: validatedData.email,
         subject: `Portfolio Contact: ${validatedData.name}`,
         to: env.RESEND_TO_EMAIL

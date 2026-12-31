@@ -26,7 +26,7 @@ export interface ScrollToSectionOptions {
    * });
    * ```
    */
-  onAfterScroll?: () => void;
+  onAfterScroll?(): void;
 }
 
 export function scrollToSection(section: Section, options: ScrollToSectionOptions = {}): void {

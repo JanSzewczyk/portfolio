@@ -65,12 +65,12 @@ export function SkillsSection({ skills, topSkills, documentId, documentType }: S
               >
                 <CardHeader className="relative">
                   <div className="absolute top-0 right-4">
-                    {isFeatured && (
+                    {isFeatured ? (
                       <ArrowDownIcon
                         className="text-muted-foreground group-hover:text-foreground transition-transform group-hover:-rotate-45"
                         size={20}
                       />
-                    )}
+                    ) : null}
                   </div>
                   <div className="bg-muted mb-2 flex size-10 items-center justify-center rounded">
                     {groupIcon ? <ReactIcon className="size-6" name={groupIcon} /> : null}
@@ -85,21 +85,21 @@ export function SkillsSection({ skills, topSkills, documentId, documentType }: S
                 </CardHeader>
 
                 <CardContent className="flex flex-wrap gap-4">
-                  {group.technologies &&
-                    group.technologies.length > 0 &&
-                    group.technologies.map((tech, techIndex) => (
-                      <Badge
-                        className="font-code"
-                        data-sanity={createSanityAttribute(
-                          `skills.technologyGroups[${groupIndex}].technologies[${techIndex}]`
-                        )}
-                        key={tech._id}
-                        variant="outline"
-                      >
-                        <ReactIcon name={tech.icon as IconName} />
-                        {tech.name}
-                      </Badge>
-                    ))}
+                  {group.technologies && group.technologies.length > 0
+                    ? group.technologies.map((tech, techIndex) => (
+                        <Badge
+                          className="font-code"
+                          data-sanity={createSanityAttribute(
+                            `skills.technologyGroups[${groupIndex}].technologies[${techIndex}]`
+                          )}
+                          key={tech._id}
+                          variant="outline"
+                        >
+                          <ReactIcon name={tech.icon as IconName} />
+                          {tech.name}
+                        </Badge>
+                      ))
+                    : null}
                 </CardContent>
               </Card>
             );

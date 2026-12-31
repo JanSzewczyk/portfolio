@@ -78,22 +78,22 @@ export function ExperienceSection({ experience, documentId, documentType }: Expe
                     <Card data-sanity={createSanityAttribute(`experience.experiences[${index}]`)}>
                       <CardHeader>
                         <div className="flex flex-wrap items-center gap-2">
-                          {exp.startDate && (
+                          {exp.startDate ? (
                             <Badge
                               data-sanity={createSanityAttribute(`experience.experiences[${index}].startDate`)}
                               variant="outline"
                             >
                               {formatPeriod(exp.startDate, exp.endDate)}
                             </Badge>
-                          )}
-                          {exp.type && (
+                          ) : null}
+                          {exp.type ? (
                             <Badge
                               data-sanity={createSanityAttribute(`experience.experiences[${index}].type`)}
                               variant="secondary"
                             >
                               {exp.type}
                             </Badge>
-                          )}
+                          ) : null}
                         </div>
                         <CardTitle
                           className="mt-2"
@@ -155,7 +155,7 @@ export function ExperienceSection({ experience, documentId, documentType }: Expe
                         </p>
 
                         <Accordion collapsible type="single">
-                          {exp.responsibilities && exp.responsibilities.length > 0 && (
+                          {exp.responsibilities && exp.responsibilities.length > 0 ? (
                             <AccordionItem value="responsibilities">
                               <AccordionTrigger>Key Responsibilities</AccordionTrigger>
                               <AccordionContent>
@@ -171,9 +171,9 @@ export function ExperienceSection({ experience, documentId, documentType }: Expe
                                 </ul>
                               </AccordionContent>
                             </AccordionItem>
-                          )}
+                          ) : null}
 
-                          {exp.achievements && exp.achievements.length > 0 && (
+                          {exp.achievements && exp.achievements.length > 0 ? (
                             <AccordionItem value="achievements">
                               <AccordionTrigger>Key Achievements</AccordionTrigger>
                               <AccordionContent>
@@ -187,10 +187,10 @@ export function ExperienceSection({ experience, documentId, documentType }: Expe
                                 </ul>
                               </AccordionContent>
                             </AccordionItem>
-                          )}
+                          ) : null}
                         </Accordion>
 
-                        {exp.technologies && exp.technologies.length > 0 && (
+                        {exp.technologies && exp.technologies.length > 0 ? (
                           <div
                             className="flex flex-wrap gap-1.5 pt-2"
                             data-sanity={createSanityAttribute(`experience.experiences[${index}].technologies`)}
@@ -202,7 +202,7 @@ export function ExperienceSection({ experience, documentId, documentType }: Expe
                               </Badge>
                             ))}
                           </div>
-                        )}
+                        ) : null}
                       </CardContent>
                     </Card>
                   </TimelineContent>

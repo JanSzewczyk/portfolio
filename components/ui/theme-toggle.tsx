@@ -27,6 +27,19 @@ function ThemeIcon({ theme }: { theme: Theme }) {
   return <MoonIcon aria-hidden="true" className="size-4" />;
 }
 
+// The snapshot never changes, so there is nothing to subscribe to.
+function subscribeToNothing() {
+  return function unsubscribe() {};
+}
+
+function getClientMounted(): boolean {
+  return true;
+}
+
+function getServerMounted(): boolean {
+  return false;
+}
+
 /**
  * Theme toggle button component that cycles through system, light, and dark themes.
  *
@@ -44,12 +57,8 @@ function ThemeIcon({ theme }: { theme: Theme }) {
  */
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  // Prevent hydration mismatch by only rendering after mount
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  // `false` on the server and during hydration, `true` afterwards: prevents a hydration mismatch
+  const mounted = React.useSyncExternalStore(subscribeToNothing, getClientMounted, getServerMounted);
 
   const currentTheme: Theme = isTheme(theme) ? theme : "system";
 
@@ -81,12 +90,12 @@ export function ThemeToggle() {
     );
   }
 
-  const getNextThemeLabel = (): string => {
+  function getNextThemeLabel(): string {
     const currentIndex = THEME_CYCLE.indexOf(currentTheme);
     const nextIndex = (currentIndex + 1) % THEME_CYCLE.length;
     const nextTheme = THEME_CYCLE[nextIndex];
     return nextTheme ? THEME_LABELS[nextTheme] : THEME_LABELS.system;
-  };
+  }
 
   return (
     <Tooltip>
